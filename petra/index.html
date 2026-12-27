@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Petra's 17th Birthday ♡</title>
+<style>
+:root{--pink:#ff5f9e;--rose:#ffe3ee;--ink:#63384d}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 9%),linear-gradient(145deg,#fff7fb,#ffe3ee);min-height:100vh;overflow-x:hidden}.wrap{max-width:850px;margin:auto;padding:28px 18px 70px}.hero{text-align:center;padding:62px 18px 40px}.eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial;color:#c45c85}.hero h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:18px 0;color:#d94380}.hero p{font-size:19px;line-height:1.6}.pill{display:inline-block;background:#fff;border:1px solid #ffd0e1;border-radius:99px;padding:10px 18px;color:#c04479}.card{background:#ffffffc9;border:1px solid #ffd1e2;border-radius:26px;padding:26px;margin:20px 0;box-shadow:0 12px 35px #d95c8614}.center{text-align:center}.cake{font-size:86px;cursor:pointer;display:inline-block;transition:.25s}.cake:hover{transform:translateY(-5px) rotate(-4deg)}button{border:0;background:#e84e8b;color:white;border-radius:99px;padding:13px 22px;font-size:15px;cursor:pointer;box-shadow:0 6px 18px #e84e8b33}button:active{transform:scale(.97)}.letter{font-size:18px;line-height:1.85;white-space:pre-line}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.note{background:#fff3f8;border-radius:20px;padding:20px;text-align:center;line-height:1.6}.note b{display:block;color:#d94380;margin-bottom:7px}.footer{text-align:center;padding:30px 10px;color:#b45b7e}.heart{position:fixed;bottom:-30px;animation:float 9s linear infinite;opacity:.45;pointer-events:none}@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}.hidden{display:none}
+</style>
+</head>
+<body><main class="wrap">
+<header class="hero"><div class="eyebrow">a little page made with lots of love</div><h1>Happy 17th<br>Birthday, Petra! ♡</h1><p>To my favourite little sardine,<br>my sweetest person, and my safest place.</p><span class="pill">29 December 2026 ✿</span></header>
+<section class="card center"><div style="font-size:34px">🎀 🐧 🍓 🌷</div><h2>Make a birthday wish</h2><p>Close your eyes, make a wish, and tap the cake to blow out the candle.</p><div class="cake" id="cake" role="button" aria-label="Blow out candle">🎂</div><p><button id="wish">I made a wish ✨</button></p><p id="after" class="hidden">I hope this year is gentle with you and gives you a thousand reasons to smile. ♡</p></section>
+<section class="card"><h2 class="center">A little reminder for you</h2><p class="letter">Petra,
+
+Happy birthday, my love. I wish I could be there beside you today, give you the biggest hug, and make sure you feel just how loved you are.
+
+I hope seventeen brings you happiness, new adventures, peaceful days, and all the tiny things that make your heart feel warm. Even from far away, I'm cheering for you and I'm so grateful that our paths crossed.
+
+Thank you for being you. You are my favourite person, my little sardine, and my mommie. I hope you never forget how special you are to me.
+
+I love you. Today, tomorrow, and in all the little ordinary moments in between. ♡</p></section>
+<section class="card"><h2 class="center">17 little things I wish for you</h2><div class="grid">
+<div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>People who make you feel safe and valued.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
+<section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p><p style="font-size:26px;color:#d94380">Forever your potato ♡</p></section>
+<footer class="footer">Made for Petra, with all my love. ♡</footer></main>
+<script>
+document.getElementById('wish').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';});
+document.getElementById('cake').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');});
+for(let i=0;i<16;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✿','🍓'][i%4];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.fontSize=(15+Math.random()*22)+'px';document.body.appendChild(h);}
+</script></body></html>
