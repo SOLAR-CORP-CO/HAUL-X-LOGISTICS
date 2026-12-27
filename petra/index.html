@@ -6,24 +6,6 @@
 <style>
 :root{--pink:#ff5f9e;--rose:#ffe3ee;--ink:#63384d}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 9%),linear-gradient(145deg,#fff7fb,#ffe3ee);min-height:100vh;overflow-x:hidden}.wrap{max-width:850px;margin:auto;padding:28px 18px 70px}.hero{text-align:center;padding:62px 18px 40px}.eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial;color:#c45c85}.hero h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:18px 0;color:#d94380}.hero p{font-size:19px;line-height:1.6}.pill{display:inline-block;background:#ffffffa8;backdrop-filter:blur(12px);border:1px solid #ffffffc9;border-radius:99px;padding:10px 18px;color:#c04479}.card{background:#ffffffc9;border:1px solid #ffd1e2;border-radius:26px;padding:26px;margin:20px 0;box-shadow:0 12px 35px #d95c8614}.center{text-align:center}.cake{font-size:86px;cursor:pointer;display:inline-block;transition:.25s}.cake:hover{transform:translateY(-5px) rotate(-4deg)}button{border:1px solid #ffffffc9;background:linear-gradient(135deg,#ffffffa8,#ffffff45);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);color:#b93670;border-radius:99px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #d94c8730,inset 0 1px 0 #ffffffd9;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 12px 28px #d94c8740,inset 0 1px 0 #ffffffed}button:active{transform:scale(.97)}.letter{font-size:18px;line-height:1.85;white-space:pre-line}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.note{background:linear-gradient(135deg,#ffffffc9,#ffffff52);backdrop-filter:blur(18px) saturate(165%);-webkit-backdrop-filter:blur(18px) saturate(165%);border:1px solid #ffffffd9;border-radius:20px;padding:20px;text-align:center;line-height:1.6;box-shadow:0 8px 24px #d94c8718,inset 0 1px 0 #ffffffed;transition:transform .2s,box-shadow .2s}.note:hover{transform:translateY(-3px);box-shadow:0 13px 28px #d94c8728,inset 0 1px 0 #fff}.note b{display:block;color:#d94380;margin-bottom:7px}.footer{text-align:center;padding:30px 10px;color:#b45b7e}.heart{position:fixed;bottom:-30px;animation:float 9s linear infinite;opacity:.45;pointer-events:none}@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}.hidden{display:none}
 
-.surprise-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;overflow:hidden}
-.surprise-overlay.open{display:flex;animation:overlayIn .3s ease both}
-.surprise-backdrop{position:absolute;inset:0;background:rgba(58,24,52,.68);backdrop-filter:blur(9px)}
-.surprise-box{position:relative;z-index:2;width:min(440px,100%);max-height:92vh;overflow:auto;text-align:center;padding:28px 22px 24px;border:1px solid #ffffffc9;border-radius:30px;background:linear-gradient(145deg,#ffffffdf,#ffe8f2e8);backdrop-filter:blur(22px);box-shadow:0 25px 90px #210b2866;animation:popIn .5s cubic-bezier(.2,1.5,.4,1) both}
-.surprise-kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#bd5b83}
-.surprise-box h2{font-size:30px;color:#d94380;margin:10px 0 17px}
-.surprise-photo-wrap{width:min(210px,65vw);height:240px;margin:0 auto;border:5px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px #a33c6b30;transform:rotate(-2deg)}
-.surprise-photo{width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.surprise-message{font-size:16px;line-height:1.65;margin:20px 2px 10px}
-.surprise-signoff{font-size:18px;color:#d94380;font-weight:bold}
-.close-surprise{position:absolute;right:12px;top:10px;width:38px;height:38px;padding:0;font-size:25px;line-height:1;color:#a83a6a}
-.spark-layer{position:absolute;inset:0;z-index:1;pointer-events:none}
-.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff4a8;box-shadow:0 0 9px 3px #ffb2dc,0 0 24px 8px #ff6fae;animation:sparkPop 1.5s ease-out forwards}
-@keyframes sparkPop{0%{transform:scale(.1);opacity:0}18%{opacity:1}100%{transform:scale(3.2);opacity:0}}
-@keyframes popIn{0%{transform:translateY(28px) scale(.75);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
-@keyframes overlayIn{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.surprise-overlay.open,.surprise-box,.spark{animation:none}}
-
 
 /* 3D LIQUID GLASS EXPERIENCE */
 :root{--pink:#ff5f9e;--rose:#ffe3ee;--ink:#63384d;--glass-edge:rgba(255,255,255,.82)}
@@ -36,7 +18,7 @@ body:after{width:260px;height:260px;right:-100px;bottom:8%;background:radial-gra
 .hero h1{color:#d94380;text-shadow:0 2px 0 #fff,0 7px 18px #d9438030;transform:translateZ(28px)}
 .eyebrow,.hero p,.hero .pill{transform:translateZ(16px)}
 .card{position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(255,255,255,.66),rgba(255,255,255,.24) 48%,rgba(255,226,240,.42));border:1px solid var(--glass-edge);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%);box-shadow:0 22px 55px rgba(166,91,132,.13),0 5px 14px rgba(166,91,132,.07),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.38);transform:translateZ(0);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
-.card:before,.note:before,.surprise-box:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.66),transparent 24%,transparent 68%,rgba(255,255,255,.24));opacity:.7}
+.card:before,.note:before,.unused-surprise-box:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(125deg,rgba(255,255,255,.66),transparent 24%,transparent 68%,rgba(255,255,255,.24));opacity:.7}
 .card:after{content:"";position:absolute;top:-80%;left:-35%;width:42%;height:260%;pointer-events:none;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.26),transparent);transition:left .8s ease}
 .card:hover{transform:translateY(-5px) rotateX(1deg);box-shadow:0 30px 70px rgba(166,91,132,.18),0 8px 20px rgba(166,91,132,.08),inset 0 2px 0 #fff}
 .card:hover:after{left:120%}
@@ -51,9 +33,6 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 .note:hover{transform:translateY(-7px) rotateX(4deg) rotateY(-2deg);box-shadow:0 22px 38px #c77ba52b, inset 0 2px 0 #fff}
 .cake{filter:drop-shadow(0 14px 12px #b94b792c);transform:translateZ(28px);transition:transform .35s,filter .35s}
 .cake:hover{transform:translateY(-8px) rotate(-5deg) scale(1.07);filter:drop-shadow(0 20px 15px #b94b7940)}
-.surprise-box{overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,231,243,.58) 55%,rgba(242,228,255,.64));border:1px solid rgba(255,255,255,.94);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:0 35px 100px #210b2866,0 8px 25px #fff8,inset 0 2px 0 #fff}
-.surprise-box>*:not(:before){position:relative;z-index:1}
-.surprise-photo-wrap{border:5px solid rgba(255,255,255,.92);box-shadow:0 18px 35px #a33c6b35,0 2px 5px #fff,inset 0 1px #fff;transform:perspective(500px) rotateY(-5deg) rotateZ(-2deg)}
 .footer{text-shadow:0 1px #fff}
 @keyframes orbFloat{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(18px,-28px,0) rotate(12deg)}}
 @media(hover:none){.card:hover,.note:hover,button:hover{transform:none}}
@@ -88,8 +67,8 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 @media(max-width:420px){.game-arena{height:230px}.game-stats{gap:16px}}
 
 
-.chicken-card{text-align:center}.chicken-screen-wrap{position:relative;max-width:640px;margin:18px auto 12px;border:1px solid #ffffffed;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#171b45,#392b68 65%,#6b477d);box-shadow:inset 0 2px 14px #fff5,0 12px 30px #9c6b9c30}
-#chickenCanvas{display:block;width:100%;height:auto;touch-action:none}.chicken-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#17142d9c;color:#fff;text-align:center;backdrop-filter:blur(3px)}.chicken-overlay strong{font-size:clamp(22px,5vw,30px);color:#ffd6e9}.chicken-overlay span{max-width:390px;line-height:1.6;font-size:14px}.chicken-overlay.hidden{display:none}
+.chicken-card{text-align:center}.chicken-screen-wrap{position:relative;max-width:640px;margin:18px auto 12px;border:1px solid #ffffffed;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,rgba(32,18,48,.20),rgba(32,18,48,.30)),url('chicken-background.jpg?v=1') center 42%/cover no-repeat;box-shadow:inset 0 2px 14px #fff5,0 12px 30px #9c6b9c30}
+#chickenCanvas{display:block;width:100%;height:auto;touch-action:none}.chicken-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#17142d70;color:#fff;text-align:center;backdrop-filter:blur(3px)}.chicken-overlay strong{font-size:clamp(22px,5vw,30px);color:#ffd6e9}.chicken-overlay span{max-width:390px;line-height:1.6;font-size:14px}.chicken-overlay.hidden{display:none}
 .chicken-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto}.chicken-controls button{min-width:64px;min-height:48px;border:1px solid #ffffffd9;border-radius:16px;background:linear-gradient(145deg,#ffffffd9,#f7c9dfb8);box-shadow:0 5px 0 #d99ab8,0 8px 18px #b96c9630;color:#9e3f70;font-weight:800;touch-action:none}.chicken-controls #chickenFire{min-width:112px;background:linear-gradient(145deg,#ffe5a8,#ffb8d2);color:#8c3d63}.chicken-controls button:active{transform:translateY(3px);box-shadow:0 2px 0 #d99ab8}
 @media(max-width:420px){.chicken-controls{gap:9px}.chicken-controls button{min-width:58px}}
 </style>
@@ -110,8 +89,6 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>A painless and healthy year.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p></section>
 
-<section class="card center"><p>One more little surprise for you...</p><button id="openSurprise">Click me 💗</button></section>
-
 <div class="wish-overlay" id="wishOverlay" aria-hidden="true">
  <div class="wish-backdrop"></div>
  <div class="wish-dialog" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
@@ -121,17 +98,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
   <p id="wishMessage"></p>
  </div>
 </div>
-\n<div class="surprise-overlay" id="surpriseOverlay" aria-hidden="true">
-  <div class="surprise-backdrop"></div><div class="spark-layer" id="sparkLayer"></div>
-  <div class="surprise-box" role="dialog" aria-modal="true" aria-label="Birthday surprise">
-    <button class="close-surprise" id="closeSurprise" aria-label="Close">×</button>
-    <div class="surprise-kicker">a tiny surprise for my favourite girl</div>
-    <h2>Happiest 17th, Petra! ♡</h2>
-    <div class="surprise-photo-wrap"><img class="surprise-photo" src="petra-photo.jpg?v=2" alt="Petra"/></div>
-    <p class="surprise-message">I wish I could be there to celebrate with you. Until then, here's a sky full of fireworks, just for you. 🎆</p>
-    <div class="surprise-signoff">Te iubesc foarte foarte cel mai mult ♡</div>
-  </div>
-</div>
+\n</div>
 
 <section class="card game-card">
  <div style="font-size:38px">💗 🍓 💗</div>
@@ -139,7 +106,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  <p class="game-intro">Catch 10 little hearts before the timer runs out. Every heart is one tiny hug from me. ♡</p>
  <div class="game-stats">
   <div class="game-stat">HEARTS<strong id="gameScore">0 / 10</strong></div>
-  <div class="game-stat">TIME<strong id="gameTime">20s</strong></div>
+  <div class="game-stat">TIME<strong id="gameTime">10s</strong></div>
  </div>
  <div class="game-arena" id="gameArena" aria-label="Heart catching game area">
   <div style="position:absolute;inset:0;display:grid;place-items:center;color:#c47b9c;pointer-events:none" id="gameHint">Tap start to play! ✨</div>
@@ -150,8 +117,8 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 
 
 <section class="card chicken-card" id="chickenGame">
- <div style="font-size:38px">🐔 🥚 🚀</div><h2>Chicken Invaders! 🐣</h2>
- <p class="game-intro">A tiny space mission! The chickens are invading. Dodge their eggs, shoot back, and protect your spaceship. ♡</p>
+ <div style="font-size:38px">🐔 🥚 🚀</div><h2>Penguin Invaders! 🐧</h2>
+ <p class="game-intro">A tiny space mission! The penguins are invading. Dodge their eggs, shoot back, and protect your spaceship. ♡</p>
  <div class="game-stats"><div class="game-stat">SCORE<strong id="chickenScore">0</strong></div><div class="game-stat">LIVES<strong id="chickenLives">❤️❤️❤️</strong></div><div class="game-stat">WAVE<strong id="chickenWave">1</strong></div></div>
  <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><strong id="chickenOverlayTitle">Chicken invasion! 🐔</strong><span id="chickenOverlayText">Move your spaceship, shoot the chickens, and don't get hit by their eggs!</span></div></div>
  <div class="chicken-controls"><button type="button" id="chickenLeft">◀</button><button type="button" id="chickenFire">FIRE ✦</button><button type="button" id="chickenRight">▶</button></div>
@@ -164,35 +131,6 @@ function startBirthdaySong(){const player=document.getElementById('musicPlayer')
 document.getElementById('wish').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';startBirthdaySong();});
 document.getElementById('cake').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');});
 for(let i=0;i<16;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✿','🍓'][i%4];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.fontSize=(15+Math.random()*22)+'px';document.body.appendChild(h);}
-
-const overlay=document.getElementById('surpriseOverlay');
-const sparkLayer=document.getElementById('sparkLayer');
-let fireworksTimer=null;
-function launchSparks(){
- const colors=['#fff4a8','#fff','#ffb9d8','#ffd2a6','#ff8fbd'];
- function burst(){
-  for(let i=0;i<18;i++){
-   const spark=document.createElement('i');
-   spark.className='spark';
-   spark.style.left=(5+Math.random()*90)+'%';
-   spark.style.top=(5+Math.random()*82)+'%';
-   spark.style.animationDelay=(Math.random()*.22)+'s';
-   spark.style.animationDuration=(1.25+Math.random()*.65)+'s';
-   spark.style.background=colors[Math.floor(Math.random()*colors.length)];
-   sparkLayer.appendChild(spark);
-   setTimeout(()=>spark.remove(),2200);
-  }
- }
- burst();
- if(fireworksTimer)clearInterval(fireworksTimer);
- fireworksTimer=setInterval(()=>{if(overlay.classList.contains('open'))burst();else{clearInterval(fireworksTimer);fireworksTimer=null;}},650);
-}
-document.getElementById('openSurprise').addEventListener('click',()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';launchSparks();});
-function closeSurprise(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(fireworksTimer){clearInterval(fireworksTimer);fireworksTimer=null;}sparkLayer.innerHTML='';}
-document.getElementById('closeSurprise').addEventListener('click',closeSurprise);
-overlay.addEventListener('click',e=>{if(e.target===overlay)closeSurprise();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeSurprise();});
-
 
 const wishMessages=[
  {icon:'♡',title:'More reasons to laugh',message:'I hope life keeps giving you those silly, unexpected moments that make you laugh until your cheeks hurt. And when days feel heavy, I hope someone always finds a way to bring that smile back.'},
@@ -234,7 +172,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
  const statusEl=document.getElementById('gameStatus');
  const hint=document.getElementById('gameHint');
  const startBtn=document.getElementById('startGame');
- let score=0,time=20,timer=null,playing=false;
+ let score=0,time=10,timer=null,playing=false;
  const emojis=['💗','💖','💕','💘','💝'];
  function moveHeart(el){
   const maxX=Math.max(0,arena.clientWidth-58),maxY=Math.max(0,arena.clientHeight-58);
@@ -266,8 +204,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
   arena.appendChild(heart);
  }
  startBtn.addEventListener('click',()=>{
-  clearInterval(timer);score=0;time=20;playing=true;
-  scoreEl.textContent='0 / 10';timeEl.textContent='20s';
+  clearInterval(timer);score=0;time=10;playing=true;
+  scoreEl.textContent='0 / 10';timeEl.textContent='10s';
   statusEl.textContent='Catch those hearts, my love! 💗';
   hint.style.display='none';startBtn.textContent='Playing...';
   spawn();
@@ -285,7 +223,7 @@ const $=id=>document.getElementById(id),scoreEl=$('chickenScore'),livesEl=$('chi
 const player={x:W/2,y:H-55,speed:6,invuln:0},keys={},stars=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,s:.7+Math.random()*1.8}));
 let bullets=[],eggs=[],chickens=[],score=0,lives=5,wave=1,running=false,last=0,lastShot=0,fireHeld=false,raf=0;
 function formation(){chickens=[];for(let r=0;r<3;r++)for(let c=0;c<7;c++)chickens.push({x:75+c*82,y:55+r*58,alive:true,phase:Math.random()*6});}
-function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#171b45';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';stars.forEach(st=>{ctx.globalAlpha=.35+Math.random()*.55;ctx.fillRect(st.x,st.y,st.s,st.s);st.y+=st.s*.35;if(st.y>H){st.y=0;st.x=Math.random()*W;}});ctx.globalAlpha=1;ctx.textAlign='center';ctx.font='32px system-ui';chickens.forEach(ch=>{if(ch.alive)ctx.fillText('🐧',ch.x,ch.y+10);});ctx.font='22px system-ui';bullets.forEach(b=>ctx.fillText('💝',b.x,b.y));eggs.forEach(e=>ctx.fillText('🥚',e.x,e.y));ctx.font='38px system-ui';ctx.fillText(player.invuln>0&&Math.floor(Date.now()/100)%2?'':'😛',player.x,player.y+12);}
+function draw(){ctx.clearRect(0,0,W,H);/* transparent canvas so the uploaded illustration shows behind the game */ctx.fillStyle='#fff';stars.forEach(st=>{ctx.globalAlpha=.35+Math.random()*.55;ctx.fillRect(st.x,st.y,st.s,st.s);st.y+=st.s*.35;if(st.y>H){st.y=0;st.x=Math.random()*W;}});ctx.globalAlpha=1;ctx.textAlign='center';ctx.font='32px system-ui';chickens.forEach(ch=>{if(ch.alive)ctx.fillText('🐧',ch.x,ch.y+10);});ctx.font='22px system-ui';bullets.forEach(b=>ctx.fillText('💝',b.x,b.y));eggs.forEach(e=>ctx.fillText('🥚',e.x,e.y));ctx.font='38px system-ui';ctx.fillText(player.invuln>0&&Math.floor(Date.now()/100)%2?'':'😛',player.x,player.y+12);}
 function finish(){running=false;cancelAnimationFrame(raf);overlay.classList.remove('hidden');title.textContent='The penguins got you! 🐧';message.textContent='Your spaceship needs a tiny repair. Try again and defeat those penguins!';start.textContent='Play again ♡';status.textContent='Mission over! You can try again whenever you like. 💗';}
 function reset(){score=0;lives=5;wave=1;player.x=W/2;player.invuln=0;bullets=[];eggs=[];lastShot=0;formation();scoreEl.textContent='0';livesEl.textContent='❤️❤️❤️❤️❤️';waveEl.textContent='1';overlay.classList.add('hidden');start.textContent='Playing...';status.textContent='Save the galaxy, my little sardine!';running=true;last=performance.now();raf=requestAnimationFrame(loop);}
 function loop(now){if(!running)return;const dt=Math.min(32,now-last);last=now;const step=dt/16.67;if(keys.ArrowLeft||keys.a||keys.A)player.x-=player.speed*step;if(keys.ArrowRight||keys.d||keys.D)player.x+=player.speed*step;player.x=Math.max(25,Math.min(W-25,player.x));if((keys[' ']||fireHeld)&&now-lastShot>180){bullets.push({x:player.x,y:player.y-20});lastShot=now;}
