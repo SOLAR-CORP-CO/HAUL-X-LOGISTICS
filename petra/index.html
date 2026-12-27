@@ -72,33 +72,17 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 .chicken-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto}.chicken-controls button{min-width:64px;min-height:48px;border:1px solid #ffffffd9;border-radius:16px;background:linear-gradient(145deg,#ffffffd9,#f7c9dfb8);box-shadow:0 5px 0 #d99ab8,0 8px 18px #b96c9630;color:#9e3f70;font-weight:800;touch-action:none}.chicken-controls #chickenFire{min-width:112px;background:linear-gradient(145deg,#ffe5a8,#ffb8d2);color:#8c3d63}.chicken-controls button:active{transform:translateY(3px);box-shadow:0 2px 0 #d99ab8}
 @media(max-width:420px){.chicken-controls{gap:9px}.chicken-controls button{min-width:58px}}
 
-/* PETRA PHOTO SURPRISE: STATIC IMAGE */
-.clickme-card{text-align:center}
-.clickme-trigger{min-width:170px;font-size:17px;padding:14px 25px}
-.photo-overlay{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;padding:16px}
-.photo-overlay.open{display:flex}
-.photo-backdrop{position:absolute;inset:0;background:rgba(35,12,31,.72);backdrop-filter:blur(12px)}
-.photo-dialog{position:relative;z-index:1;width:min(430px,100%);max-height:94dvh;overflow:auto;padding:18px;border:1px solid #ffffffed;border-radius:28px;background:linear-gradient(145deg,#fffafdeF,#f9dcebbd);box-shadow:0 25px 90px #160b1c88,inset 0 2px 0 #fff;text-align:center}
-.photo-dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:68dvh;object-fit:contain;margin:4px auto 12px;border-radius:18px;box-shadow:0 12px 30px #52213d40}
-.photo-dialog h3{margin:8px 0;color:#c63c79}
-.photo-close{position:absolute;right:10px;top:10px;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;font-size:27px;line-height:1;background:#ffffffed;color:#a22f68;box-shadow:0 4px 12px #6b345333}
-.chicken-overlay{position:absolute}
-.chicken-overlay-close{position:absolute;right:10px;top:10px;width:36px;height:36px;padding:0;border-radius:50%;font-size:24px;background:#ffffffed;color:#a22f68}
-
 /* Mobile layout and reliable popup layering */
-.photo-overlay,.wish-overlay{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important}
-.photo-overlay.open,.wish-overlay.open{display:flex!important}
-.photo-dialog,.wish-dialog{margin:auto!important;transform-origin:center center;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-.photo-dialog img{max-height:58vh;max-height:58dvh}
+.wish-overlay.open{display:flex!important}
+.wish-dialog{margin:auto!important;transform-origin:center center;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .chicken-overlay.hidden{display:none!important}
 html{width:100%;overflow-x:hidden}
 body{width:100%;overflow-x:hidden}
 button{touch-action:manipulation}
 @media(max-width:600px){
  .wrap{width:calc(100% - 22px);padding-left:0;padding-right:0}
- .photo-overlay,.wish-overlay{padding:12px!important}
- .photo-dialog,.wish-dialog{width:100%;max-width:420px;padding:26px 18px 20px;border-radius:22px}
- .photo-dialog img{max-width:100%;max-height:55vh;max-height:55dvh}
+ .wish-overlay{padding:12px!important}
+ .wish-dialog{width:100%;max-width:420px;padding:26px 18px 20px;border-radius:22px}
  .chicken-screen-wrap{width:100%;border-radius:16px}
  #chickenCanvas{width:100%;height:auto}
  .chicken-controls{width:100%;gap:8px}
@@ -107,22 +91,6 @@ button{touch-action:manipulation}
 }
 .chicken-overlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
 
-
-/* PHOTO DISPLAY QUALITY: use more of the available screen and avoid needless downscaling */
-.photo-dialog{width:min(480px,100%);max-height:96dvh;padding:14px}
-.photo-dialog img{
-  display:block;width:auto;height:auto;
-  max-width:100%;max-height:76dvh;
-  object-fit:contain;object-position:center;
-  image-rendering:auto;
-  -webkit-backface-visibility:hidden;backface-visibility:hidden;
-  transform:translateZ(0);
-  margin:4px auto 12px;
-}
-@media(max-width:600px){
-  .photo-dialog{width:100%;max-width:460px;max-height:96dvh;padding:12px}
-  .photo-dialog img{max-width:100%;max-height:72dvh}
-}
 
 /* Android/iOS touch reliability */
 button,.note,.game-target{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
@@ -144,10 +112,6 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <section class="card"><h2 class="center">Little things I wish for you</h2><div class="grid">
 <div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>A painless and healthy year.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p></section>
-
-<section class="card clickme-card" id="clickMeSection"><div style="font-size:38px">💗 ✨ 🎀</div><h2>A little surprise for you...</h2><p>There's something I wanted you to see, my love. ♡</p><button class="clickme-trigger" id="clickMeButton" type="button">Click me 💗</button></section>
-
-<div class="photo-overlay" id="photoOverlay" aria-hidden="true"><div class="photo-backdrop"></div><div class="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photoTitle"><button class="photo-close" id="closePhoto" type="button" aria-label="Close">×</button><h3 id="photoTitle">My favourite girl ♡</h3><img src="petra-clickme.webp" alt="Petra smiling outdoors"><p>Sending you a sky full of little celebrations and all my love. Te iubesc! 💗</p></div></div>
 
 <div class="wish-overlay" id="wishOverlay" aria-hidden="true">
  <div class="wish-backdrop"></div>
@@ -226,16 +190,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
 
 
 
-/* STATIC PHOTO POPUP: no animation or canvas */
-(()=>{
- const overlay=document.getElementById('photoOverlay');
- function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
- function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- document.getElementById('clickMeButton').addEventListener('click',open);bindMobileTap(document.getElementById('clickMeButton'),open);
- document.getElementById('closePhoto').addEventListener('click',close);bindMobileTap(document.getElementById('closePhoto'),close);
- overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('photo-backdrop'))close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
-})();
+
 
 /* HEART CATCHER MINI-GAME */
 (()=>{
