@@ -59,6 +59,21 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 @media(hover:none){.card:hover,.note:hover,button:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){body:before,body:after{animation:none}.card,.note,button,.cake{transition:none}}
 
+
+/* WISH NOTES: CLICK FOR A LITTLE PERSONAL MESSAGE */
+.note{cursor:pointer}
+.note:focus-visible{outline:3px solid #e77aaa;outline-offset:4px}
+.wish-overlay{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:20px}
+.wish-overlay.open{display:flex;animation:overlayIn .25s ease both}
+.wish-backdrop{position:absolute;inset:0;background:rgba(58,24,52,.55);backdrop-filter:blur(10px)}
+.wish-dialog{position:relative;width:min(390px,100%);padding:34px 26px 28px;text-align:center;border:1px solid rgba(255,255,255,.94);border-radius:30px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,230,243,.72),rgba(239,229,255,.72));backdrop-filter:blur(32px) saturate(190%);-webkit-backdrop-filter:blur(32px) saturate(190%);box-shadow:0 28px 85px #32102766,inset 0 2px 0 #fff;animation:popIn .42s cubic-bezier(.2,1.5,.4,1) both}
+.wish-dialog:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,#ffffffa8,transparent 35%,transparent 72%,#ffffff55)}
+.wish-dialog>*{position:relative;z-index:1}
+.wish-dialog .wish-icon{font-size:36px;margin-bottom:8px}
+.wish-dialog h3{font-size:25px;color:#d94380;margin:6px 0 14px}
+.wish-dialog p{font-size:17px;line-height:1.75;margin:0;color:#75445c}
+.wish-close{position:absolute;right:12px;top:10px;width:36px;height:36px;padding:0;font-size:24px}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -78,7 +93,17 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p></section>
 
 <section class="card center"><p>One more little surprise for you...</p><button id="openSurprise">Click me 💗</button></section>
-<div class="surprise-overlay" id="surpriseOverlay" aria-hidden="true">
+
+<div class="wish-overlay" id="wishOverlay" aria-hidden="true">
+ <div class="wish-backdrop"></div>
+ <div class="wish-dialog" role="dialog" aria-modal="true" aria-labelledby="wishTitle">
+  <button class="wish-close" id="closeWish" aria-label="Close">×</button>
+  <div class="wish-icon" id="wishIcon">♡</div>
+  <h3 id="wishTitle">A little wish for you</h3>
+  <p id="wishMessage"></p>
+ </div>
+</div>
+\n<div class="surprise-overlay" id="surpriseOverlay" aria-hidden="true">
   <div class="surprise-backdrop"></div><div class="spark-layer" id="sparkLayer"></div>
   <div class="surprise-box" role="dialog" aria-modal="true" aria-label="Birthday surprise">
     <button class="close-surprise" id="closeSurprise" aria-label="Close">×</button>
@@ -104,5 +129,37 @@ function closeSurprise(){overlay.classList.remove('open');overlay.setAttribute('
 document.getElementById('closeSurprise').addEventListener('click',closeSurprise);
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeSurprise();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeSurprise();});
+
+
+const wishMessages=[
+ {icon:'♡',title:'More reasons to laugh',message:'I hope life keeps giving you those silly, unexpected moments that make you laugh until your cheeks hurt. And when days feel heavy, I hope someone always finds a way to bring that smile back.'},
+ {icon:'✿',title:'Soft mornings and peaceful nights',message:'I wish your mornings begin without worry and your nights end with a calm heart. You deserve rest that feels comforting and days that never ask you to be strong every second.'},
+ {icon:'🐧',title:'All the cute little things',message:'I hope you get all the tiny things that make your eyes light up, from adorable surprises to little moments that feel like sunshine. Never feel silly for loving the things that make you happy.'},
+ {icon:'🍓',title:'Sweet surprises',message:'May lovely little surprises find you when you least expect them. Not just gifts, but kind words, beautiful coincidences, warm hugs, and reminders that the world can be gentle too.'},
+ {icon:'🌷',title:'Confidence in yourself',message:'I wish you could see yourself with the same kindness I see you with. Keep growing at your own pace, trust your abilities, and never feel that you need to become someone else to be enough.'},
+ {icon:'✨',title:'Dreams becoming real',message:'I hope the things you quietly dream about slowly find their way into your life. May you have the courage to try, the patience to keep going, and plenty of little victories along the way.'},
+ {icon:'♡',title:'A painless and healthy year',message:'More than anything, I wish you a year where your body feels good, your mind feels peaceful, and you have the energy to enjoy the things you love. Please take gentle care of yourself, my love.'},
+ {icon:'🎀',title:'Beautiful memories',message:'I hope seventeen becomes a chapter filled with stories you will remember with a smile. New places, lovely people, tiny adventures, and ordinary days that turn out to be special.'}
+];
+const wishOverlay=document.getElementById('wishOverlay');
+const wishNotes=[...document.querySelectorAll('.grid .note')];
+wishNotes.forEach((note,index)=>{
+ note.setAttribute('role','button');note.setAttribute('tabindex','0');
+ note.setAttribute('aria-label','Open wish: '+wishMessages[index].title);
+ const showWish=()=>{
+  const item=wishMessages[index];
+  document.getElementById('wishIcon').textContent=item.icon;
+  document.getElementById('wishTitle').textContent=item.title;
+  document.getElementById('wishMessage').textContent=item.message;
+  wishOverlay.classList.add('open');wishOverlay.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+ };
+ note.addEventListener('click',showWish);
+ note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showWish();}});
+});
+function closeWish(){wishOverlay.classList.remove('open');wishOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.getElementById('closeWish').addEventListener('click',closeWish);
+wishOverlay.addEventListener('click',e=>{if(e.target===wishOverlay||e.target.classList.contains('wish-backdrop'))closeWish();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classList.contains('open'))closeWish();});
 
 </script></body></html>
