@@ -106,6 +106,10 @@ button{touch-action:manipulation}
  .chicken-controls #chickenFire{flex:1.35;min-width:0}
 }
 .chicken-overlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+
+/* Android/iOS touch reliability */
+button,.note,.game-target{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+.chicken-controls button{touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body><main class="wrap">
@@ -281,5 +285,15 @@ function loop(now){if(!running)return;const dt=Math.min(32,now-last);last=now;co
 chickens.forEach(ch=>{if(ch.alive){ch.x+=Math.sin(now/850+ch.phase)*.8*step;if(Math.random()<.00045*step)eggs.push({x:ch.x,y:ch.y+12});}});bullets.forEach(b=>b.y-=8*step);eggs.forEach(e=>e.y+=2.25*step);bullets=bullets.filter(b=>b.y>-10);eggs=eggs.filter(e=>e.y<H+20);
 bullets.forEach(b=>chickens.forEach(ch=>{if(ch.alive&&Math.abs(b.x-ch.x)<25&&Math.abs(b.y-ch.y)<25){ch.alive=false;b.y=-30;score+=10;scoreEl.textContent=score;}}));if(player.invuln>0)player.invuln-=dt;eggs.forEach(e=>{if(player.invuln<=0&&Math.abs(e.x-player.x)<27&&Math.abs(e.y-player.y)<28){e.y=H+50;lives--;livesEl.textContent='❤️'.repeat(lives)+'🖤'.repeat(5-lives);player.invuln=1800;}});if(lives<=0){draw();finish();return;}if(chickens.every(ch=>!ch.alive)){wave++;waveEl.textContent=wave;formation();eggs=[];status.textContent='Another wave?! You are doing brilliantly! ✨';}draw();raf=requestAnimationFrame(loop);}
 start.addEventListener('click',reset);window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;});window.addEventListener('keyup',e=>keys[e.key]=false);
-function hold(id,key){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(key==='fire')fireHeld=true;else keys[key]=true;});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{if(key==='fire')fireHeld=false;else keys[key]=false;}));}hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
+function hold(id,key){
+ const b=$(id);let active=false;
+ const press=e=>{if(e){e.preventDefault();if(e.stopPropagation)e.stopPropagation();}active=true;if(key==='fire')fireHeld=true;else keys[key]=true;};
+ const release=e=>{if(e&&e.preventDefault)e.preventDefault();active=false;if(key==='fire')fireHeld=false;else keys[key]=false;};
+ // Pointer events for modern browsers, touch events for Android WebViews, mouse for desktop.
+ if(window.PointerEvent){b.addEventListener('pointerdown',press);['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(ev=>b.addEventListener(ev,release));}
+ b.addEventListener('touchstart',press,{passive:false});['touchend','touchcancel'].forEach(ev=>b.addEventListener(ev,release,{passive:false}));
+ b.addEventListener('mousedown',press);['mouseup','mouseleave'].forEach(ev=>b.addEventListener(ev,release));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
 </script></body></html>
