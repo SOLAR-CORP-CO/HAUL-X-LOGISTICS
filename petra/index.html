@@ -296,5 +296,6 @@ function hold(id,key){
  b.addEventListener('mousedown',press);['mouseup','mouseleave'].forEach(ev=>b.addEventListener(ev,release));
  b.addEventListener('contextmenu',e=>e.preventDefault());
 }
+const closeChickenIntro=()=>document.getElementById('chickenOverlay').classList.add('hidden');document.getElementById('closeChickenOverlay').addEventListener('click',closeChickenIntro);bindMobileTap(document.getElementById('closeChickenOverlay'),closeChickenIntro);
 hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
 </script></body></html>
