@@ -96,10 +96,28 @@ button{touch-action:manipulation}
 button,.note,.game-target{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
 .chicken-controls button{touch-action:none!important;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 
+
+/* Fresh surprise button and photo reveal */
+.surprise-card{text-align:center}
+.surprise-button{min-width:190px;font-size:17px;padding:15px 26px}
+.surprise-layer{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:16px}
+.surprise-layer[aria-hidden="false"]{display:flex!important}
+.surprise-shade{position:absolute;inset:0;background:rgba(35,12,31,.78);backdrop-filter:blur(12px)}
+.surprise-panel{position:relative;z-index:1;width:min(480px,100%);max-height:94vh;max-height:94dvh;overflow:auto;padding:22px 16px 18px;border:1px solid #fff;border-radius:28px;background:linear-gradient(145deg,#fffafdef,#f9dcebdc);box-shadow:0 25px 90px #160b1c88;text-align:center}
+.surprise-panel img{display:block;width:auto;height:auto;max-width:100%;max-height:76vh;max-height:76dvh;object-fit:contain;margin:8px auto 12px;border-radius:18px}
+.surprise-close{position:absolute;right:10px;top:10px;z-index:2;width:42px;height:42px;padding:0;border-radius:50%;font-size:27px;line-height:1}
+@media(max-width:600px){.surprise-panel{padding:28px 12px 16px;border-radius:22px}.surprise-panel img{max-height:70vh;max-height:70dvh}}
 </style>
 </head>
 <body><main class="wrap">
 <header class="hero"><div class="eyebrow">a little page made with lots of love</div><h1>Happy 17th<br>Birthday, Petra! ♡</h1><p>To my favourite little sardine,<br>my sweetest person, and my safest place.</p><span class="pill">29 December 2026 ✿</span></header>
+<section class="card surprise-card" id="birthdaySurprise">
+ <div style="font-size:38px">🎀 💗 ✨</div>
+ <h2>A little surprise for you...</h2>
+ <p>I saved something special just for you, my love. ♡</p>
+ <button class="surprise-button" id="openBirthdaySurprise" type="button" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';">Open your surprise 💗</button>
+</section>
+
 
 
 <section class="card center"><div style="font-size:34px">🎀 🐧 🍓 🌷</div><h2>Make a birthday wish</h2><p>Close your eyes, make a wish, and tap the cake to blow out the candle.</p><div class="cake" id="cake" role="button" aria-label="Blow out candle">🎂</div><p><button id="wish">I made a wish ✨</button></p><div id="musicPlayer" style="max-width:420px;margin:14px auto 0"></div><p id="after" class="hidden">I hope this year is gentle with you and gives you a thousand reasons to smile. ♡</p></section>
@@ -277,4 +295,14 @@ function hold(id,key){
 }
 const closeChickenIntro=()=>document.getElementById('chickenOverlay').classList.add('hidden');document.getElementById('closeChickenOverlay').addEventListener('click',closeChickenIntro);bindMobileTap(document.getElementById('closeChickenOverlay'),closeChickenIntro);
 hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
-</script></body></html>
+</script>
+<div class="surprise-layer" id="birthdaySurpriseLayer" aria-hidden="true">
+ <div class="surprise-shade" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','true');document.body.style.overflow='';"></div>
+ <div class="surprise-panel" role="dialog" aria-modal="true" aria-labelledby="birthdaySurpriseTitle">
+  <button class="surprise-close" type="button" aria-label="Close" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','true');document.body.style.overflow='';">×</button>
+  <h3 id="birthdaySurpriseTitle">My favourite girl ♡</h3>
+  <img src="IMG_20261219_232727~2.jpg" alt="Petra">
+  <p>My beautiful girl. I hope you never forget how loved you are. Te iubesc foarte foarte cel mai mult. 💗</p>
+ </div>
+</div>
+</body></html>
