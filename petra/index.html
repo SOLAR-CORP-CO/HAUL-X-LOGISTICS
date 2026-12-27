@@ -152,9 +152,28 @@ for(let i=0;i<16;i++){let h=document.createElement('div');h.className='heart';h.
 
 const overlay=document.getElementById('surpriseOverlay');
 const sparkLayer=document.getElementById('sparkLayer');
-function launchSparks(){sparkLayer.innerHTML='';for(let i=0;i<42;i++){const s=document.createElement('i');s.className='spark';s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*88)+'%';s.style.animationDelay=(Math.random()*.8)+'s';s.style.background=['#fff4a8','#fff','#ffb9d8','#ffd2a6'][i%4];sparkLayer.appendChild(s);}}
+let fireworksTimer=null;
+function launchSparks(){
+ const colors=['#fff4a8','#fff','#ffb9d8','#ffd2a6','#ff8fbd'];
+ function burst(){
+  for(let i=0;i<18;i++){
+   const spark=document.createElement('i');
+   spark.className='spark';
+   spark.style.left=(5+Math.random()*90)+'%';
+   spark.style.top=(5+Math.random()*82)+'%';
+   spark.style.animationDelay=(Math.random()*.22)+'s';
+   spark.style.animationDuration=(1.25+Math.random()*.65)+'s';
+   spark.style.background=colors[Math.floor(Math.random()*colors.length)];
+   sparkLayer.appendChild(spark);
+   setTimeout(()=>spark.remove(),2200);
+  }
+ }
+ burst();
+ if(fireworksTimer)clearInterval(fireworksTimer);
+ fireworksTimer=setInterval(()=>{if(overlay.classList.contains('open'))burst();else{clearInterval(fireworksTimer);fireworksTimer=null;}},650);
+}
 document.getElementById('openSurprise').addEventListener('click',()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';launchSparks();});
-function closeSurprise(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+function closeSurprise(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';if(fireworksTimer){clearInterval(fireworksTimer);fireworksTimer=null;}sparkLayer.innerHTML='';}
 document.getElementById('closeSurprise').addEventListener('click',closeSurprise);
 overlay.addEventListener('click',e=>{if(e.target===overlay)closeSurprise();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeSurprise();});
