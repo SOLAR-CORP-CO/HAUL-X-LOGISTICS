@@ -87,6 +87,11 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 .game-start{min-width:150px}
 @media(max-width:420px){.game-arena{height:230px}.game-stats{gap:16px}}
 
+
+.chicken-card{text-align:center}.chicken-screen-wrap{position:relative;max-width:640px;margin:18px auto 12px;border:1px solid #ffffffed;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#171b45,#392b68 65%,#6b477d);box-shadow:inset 0 2px 14px #fff5,0 12px 30px #9c6b9c30}
+#chickenCanvas{display:block;width:100%;height:auto;touch-action:none}.chicken-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#17142d9c;color:#fff;text-align:center;backdrop-filter:blur(3px)}.chicken-overlay strong{font-size:clamp(22px,5vw,30px);color:#ffd6e9}.chicken-overlay span{max-width:390px;line-height:1.6;font-size:14px}.chicken-overlay.hidden{display:none}
+.chicken-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto}.chicken-controls button{min-width:64px;min-height:48px;border:1px solid #ffffffd9;border-radius:16px;background:linear-gradient(145deg,#ffffffd9,#f7c9dfb8);box-shadow:0 5px 0 #d99ab8,0 8px 18px #b96c9630;color:#9e3f70;font-weight:800;touch-action:none}.chicken-controls #chickenFire{min-width:112px;background:linear-gradient(145deg,#ffe5a8,#ffb8d2);color:#8c3d63}.chicken-controls button:active{transform:translateY(3px);box-shadow:0 2px 0 #d99ab8}
+@media(max-width:420px){.chicken-controls{gap:9px}.chicken-controls button{min-width:58px}}
 </style>
 </head>
 <body><main class="wrap">
@@ -141,6 +146,16 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  </div>
  <p class="game-status" id="gameStatus" aria-live="polite">Ready, my little sardine? 🐧</p>
  <button class="game-start" id="startGame">Start game ♡</button>
+</section>
+
+
+<section class="card chicken-card" id="chickenGame">
+ <div style="font-size:38px">🐔 🥚 🚀</div><h2>Chicken Invaders! 🐣</h2>
+ <p class="game-intro">A tiny space mission! The chickens are invading. Dodge their eggs, shoot back, and protect your spaceship. ♡</p>
+ <div class="game-stats"><div class="game-stat">SCORE<strong id="chickenScore">0</strong></div><div class="game-stat">LIVES<strong id="chickenLives">❤️❤️❤️</strong></div><div class="game-stat">WAVE<strong id="chickenWave">1</strong></div></div>
+ <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><strong id="chickenOverlayTitle">Chicken invasion! 🐔</strong><span id="chickenOverlayText">Move your spaceship, shoot the chickens, and don't get hit by their eggs!</span></div></div>
+ <div class="chicken-controls"><button type="button" id="chickenLeft">◀</button><button type="button" id="chickenFire">FIRE ✦</button><button type="button" id="chickenRight">▶</button></div>
+ <p class="game-status" id="chickenStatus" aria-live="polite">Use ← → or A / D to move, and SPACE to shoot. On a phone, use the buttons! 💗</p><button class="game-start" id="chickenStart">Start invasion ♡</button>
 </section>
 
 <footer class="footer">... By Ryu Te iubesc foarte foarte cel mai mult ...</footer></main>
@@ -263,4 +278,19 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
  });
 })();
 
+
+/* ORIGINAL CHICKEN SPACE SHOOTER */
+(()=>{const canvas=document.getElementById('chickenCanvas'),ctx=canvas.getContext('2d'),W=640,H=420;
+const $=id=>document.getElementById(id),scoreEl=$('chickenScore'),livesEl=$('chickenLives'),waveEl=$('chickenWave'),overlay=$('chickenOverlay'),title=$('chickenOverlayTitle'),message=$('chickenOverlayText'),status=$('chickenStatus'),start=$('chickenStart');
+const player={x:W/2,y:H-55,speed:5,invuln:0},keys={},stars=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,s:.7+Math.random()*1.8}));
+let bullets=[],eggs=[],chickens=[],score=0,lives=3,wave=1,running=false,last=0,lastShot=0,fireHeld=false,raf=0;
+function formation(){chickens=[];for(let r=0;r<3;r++)for(let c=0;c<7;c++)chickens.push({x:75+c*82,y:55+r*58,alive:true,phase:Math.random()*6});}
+function draw(){ctx.clearRect(0,0,W,H);ctx.fillStyle='#171b45';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';stars.forEach(st=>{ctx.globalAlpha=.35+Math.random()*.55;ctx.fillRect(st.x,st.y,st.s,st.s);st.y+=st.s*.35;if(st.y>H){st.y=0;st.x=Math.random()*W;}});ctx.globalAlpha=1;ctx.textAlign='center';ctx.font='32px system-ui';chickens.forEach(ch=>{if(ch.alive)ctx.fillText('🐔',ch.x,ch.y+10);});ctx.font='22px system-ui';bullets.forEach(b=>ctx.fillText('✨',b.x,b.y));eggs.forEach(e=>ctx.fillText('🥚',e.x,e.y));ctx.font='38px system-ui';ctx.fillText(player.invuln>0&&Math.floor(Date.now()/100)%2?'':'🚀',player.x,player.y+12);}
+function finish(){running=false;cancelAnimationFrame(raf);overlay.classList.remove('hidden');title.textContent='The chickens got you! 🐔';message.textContent='Your spaceship needs a tiny repair. Try again and defeat those chickens!';start.textContent='Play again ♡';status.textContent='Mission over! You can try again whenever you like. 💗';}
+function reset(){score=0;lives=3;wave=1;player.x=W/2;player.invuln=0;bullets=[];eggs=[];lastShot=0;formation();scoreEl.textContent='0';livesEl.textContent='❤️❤️❤️';waveEl.textContent='1';overlay.classList.add('hidden');start.textContent='Playing...';status.textContent='Save the galaxy, my little sardine!';running=true;last=performance.now();raf=requestAnimationFrame(loop);}
+function loop(now){if(!running)return;const dt=Math.min(32,now-last);last=now;const step=dt/16.67;if(keys.ArrowLeft||keys.a||keys.A)player.x-=player.speed*step;if(keys.ArrowRight||keys.d||keys.D)player.x+=player.speed*step;player.x=Math.max(25,Math.min(W-25,player.x));if((keys[' ']||fireHeld)&&now-lastShot>230){bullets.push({x:player.x,y:player.y-20});lastShot=now;}
+chickens.forEach(ch=>{if(ch.alive){ch.x+=Math.sin(now/850+ch.phase)*.8*step;if(Math.random()<.0025*step)eggs.push({x:ch.x,y:ch.y+12});}});bullets.forEach(b=>b.y-=8*step);eggs.forEach(e=>e.y+=3.2*step);bullets=bullets.filter(b=>b.y>-10);eggs=eggs.filter(e=>e.y<H+20);
+bullets.forEach(b=>chickens.forEach(ch=>{if(ch.alive&&Math.abs(b.x-ch.x)<25&&Math.abs(b.y-ch.y)<25){ch.alive=false;b.y=-30;score+=10;scoreEl.textContent=score;}}));if(player.invuln>0)player.invuln-=dt;eggs.forEach(e=>{if(player.invuln<=0&&Math.abs(e.x-player.x)<27&&Math.abs(e.y-player.y)<28){e.y=H+50;lives--;livesEl.textContent='❤️'.repeat(lives)+'🖤'.repeat(3-lives);player.invuln=1200;}});if(lives<=0){draw();finish();return;}if(chickens.every(ch=>!ch.alive)){wave++;waveEl.textContent=wave;formation();eggs=[];status.textContent='Another wave?! You are doing brilliantly! ✨';}draw();raf=requestAnimationFrame(loop);}
+start.addEventListener('click',reset);window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;});window.addEventListener('keyup',e=>keys[e.key]=false);
+function hold(id,key){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();if(key==='fire')fireHeld=true;else keys[key]=true;});['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>{if(key==='fire')fireHeld=false;else keys[key]=false;}));}hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
 </script></body></html>
