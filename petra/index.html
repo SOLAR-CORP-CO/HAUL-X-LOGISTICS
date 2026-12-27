@@ -72,7 +72,7 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 .chicken-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto}.chicken-controls button{min-width:64px;min-height:48px;border:1px solid #ffffffd9;border-radius:16px;background:linear-gradient(145deg,#ffffffd9,#f7c9dfb8);box-shadow:0 5px 0 #d99ab8,0 8px 18px #b96c9630;color:#9e3f70;font-weight:800;touch-action:none}.chicken-controls #chickenFire{min-width:112px;background:linear-gradient(145deg,#ffe5a8,#ffb8d2);color:#8c3d63}.chicken-controls button:active{transform:translateY(3px);box-shadow:0 2px 0 #d99ab8}
 @media(max-width:420px){.chicken-controls{gap:9px}.chicken-controls button{min-width:58px}}
 
-/* PETRA PHOTO SURPRISE + CONTINUOUS FIREWORKS */
+/* PETRA PHOTO SURPRISE: STATIC IMAGE */
 .clickme-card{text-align:center}
 .clickme-trigger{min-width:170px;font-size:17px;padding:14px 25px}
 .photo-overlay{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;padding:16px}
@@ -82,16 +82,30 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 .photo-dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:68dvh;object-fit:contain;margin:4px auto 12px;border-radius:18px;box-shadow:0 12px 30px #52213d40}
 .photo-dialog h3{margin:8px 0;color:#c63c79}
 .photo-close{position:absolute;right:10px;top:10px;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;font-size:27px;line-height:1;background:#ffffffed;color:#a22f68;box-shadow:0 4px 12px #6b345333}
-#fireworksCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .chicken-overlay{position:absolute}
 .chicken-overlay-close{position:absolute;right:10px;top:10px;width:36px;height:36px;padding:0;border-radius:50%;font-size:24px;background:#ffffffed;color:#a22f68}
 
-/* Keep every dialog anchored to the centre of the viewport */
+/* Mobile layout and reliable popup layering */
 .photo-overlay,.wish-overlay{position:fixed!important;inset:0!important;display:none;align-items:center!important;justify-content:center!important}
 .photo-overlay.open,.wish-overlay.open{display:flex!important}
-.photo-dialog,.wish-dialog{margin:auto!important;transform-origin:center center}
+.photo-dialog,.wish-dialog{margin:auto!important;transform-origin:center center;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.photo-dialog img{max-height:58vh;max-height:58dvh}
+.chicken-overlay.hidden{display:none!important}
+html{width:100%;overflow-x:hidden}
+body{width:100%;overflow-x:hidden}
+button{touch-action:manipulation}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 22px);padding-left:0;padding-right:0}
+ .photo-overlay,.wish-overlay{padding:12px!important}
+ .photo-dialog,.wish-dialog{width:100%;max-width:420px;padding:26px 18px 20px;border-radius:22px}
+ .photo-dialog img{max-width:100%;max-height:55vh;max-height:55dvh}
+ .chicken-screen-wrap{width:100%;border-radius:16px}
+ #chickenCanvas{width:100%;height:auto}
+ .chicken-controls{width:100%;gap:8px}
+ .chicken-controls button{flex:1;min-width:0;min-height:54px;padding:10px 6px;font-size:16px}
+ .chicken-controls #chickenFire{flex:1.35;min-width:0}
+}
 .chicken-overlay{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
-#fireworksCanvas{image-rendering:pixelated}
 </style>
 </head>
 <body><main class="wrap">
@@ -112,7 +126,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 
 <section class="card clickme-card" id="clickMeSection"><div style="font-size:38px">💗 ✨ 🎀</div><h2>A little surprise for you...</h2><p>There's something I wanted you to see, my love. ♡</p><button class="clickme-trigger" id="clickMeButton" type="button">Click me 💗</button></section>
 
-<div class="photo-overlay" id="photoOverlay" aria-hidden="true"><div class="photo-backdrop"></div><div class="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photoTitle"><button class="photo-close" id="closePhoto" type="button" aria-label="Close">×</button><canvas id="fireworksCanvas"></canvas><h3 id="photoTitle">My favourite girl ♡</h3><img src="petra-clickme.webp" alt="Petra smiling outdoors"><p>Sending you a sky full of little celebrations and all my love. Te iubesc! 💗</p></div></div>
+<div class="photo-overlay" id="photoOverlay" aria-hidden="true"><div class="photo-backdrop"></div><div class="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photoTitle"><button class="photo-close" id="closePhoto" type="button" aria-label="Close">×</button><h3 id="photoTitle">My favourite girl ♡</h3><img src="petra-clickme.webp" alt="Petra smiling outdoors"><p>Sending you a sky full of little celebrations and all my love. Te iubesc! 💗</p></div></div>
 
 <div class="wish-overlay" id="wishOverlay" aria-hidden="true">
  <div class="wish-backdrop"></div>
@@ -190,21 +204,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
 
 
 
-/* PIXEL BLINKING LIGHTS FOR PHOTO SURPRISE */
+/* STATIC PHOTO POPUP: no animation or canvas */
 (()=>{
- const overlay=document.getElementById('photoOverlay'),canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d');
- let raf=0,lights=[],running=false;
- const colors=['#ff5f9e','#ffd166','#fff1f7','#c7a2ff','#ff8b65','#ffffff'];
- function resize(){const r=overlay.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);const w=canvas.clientWidth,h=canvas.clientHeight;lights=Array.from({length:95},()=>({x:Math.random()*w,y:Math.random()*h,size:2+Math.floor(Math.random()*4),color:colors[Math.floor(Math.random()*colors.length)],phase:Math.random()*Math.PI*2,speed:.025+Math.random()*.07}));}
- function tick(){if(!running)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);for(const p of lights){p.phase+=p.speed;const blink=(Math.sin(p.phase)+1)/2;if(blink>.42){ctx.globalAlpha:.18+blink*.82;ctx.fillStyle=p.color;ctx.fillRect(Math.round(p.x),Math.round(p.y),p.size,p.size);}}ctx.globalAlpha=1;raf=requestAnimationFrame(tick);}
- function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';resize();running=true;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
- function close(){running=false;cancelAnimationFrame(raf);lights=[];ctx.clearRect(0,0,canvas.width,canvas.height);overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- document.getElementById('clickMeButton').addEventListener('click',open);document.getElementById('closePhoto').addEventListener('click',close);
+ const overlay=document.getElementById('photoOverlay');
+ function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+ function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ document.getElementById('clickMeButton').addEventListener('click',open);
+ document.getElementById('closePhoto').addEventListener('click',close);
  overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('photo-backdrop'))close();});
- window.addEventListener('resize',()=>{if(running)resize();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(overlay.classList.contains('open'))close();else if(document.getElementById('wishOverlay').classList.contains('open'))closeWish();else if(!document.getElementById('chickenOverlay').classList.contains('hidden'))document.getElementById('chickenOverlay').classList.add('hidden');}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
 })();
-document.getElementById('closeChickenOverlay').addEventListener('click',()=>document.getElementById('chickenOverlay').classList.add('hidden'));
 
 /* HEART CATCHER MINI-GAME */
 (()=>{
