@@ -170,8 +170,9 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 
 <footer class="footer">... By Ryu Te iubesc foarte foarte cel mai mult ...</footer></main>
 <script>
+function bindMobileTap(el,handler){if(!el)return;el.addEventListener('touchend',e=>{e.preventDefault();handler(e);},{passive:false});}
 function startBirthdaySong(){const player=document.getElementById('musicPlayer');if(player.querySelector('iframe'))return;const frame=document.createElement('iframe');frame.width='200';frame.height='200';frame.style.position='fixed';frame.style.left='-1000px';frame.style.top='0';frame.style.opacity='0';frame.style.pointerEvents='none';frame.style.border='0';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.title='Headache by Asal';frame.src='https://www.youtube-nocookie.com/embed/F3oV5PqFWHc?autoplay=1&playsinline=1&loop=1&playlist=F3oV5PqFWHc';player.appendChild(frame);}
-document.getElementById('wish').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';startBirthdaySong();});
+const makeWish=()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';startBirthdaySong();};document.getElementById('wish').addEventListener('click',makeWish);bindMobileTap(document.getElementById('wish'),makeWish);
 document.getElementById('cake').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');});
 for(let i=0;i<16;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✿','🍓'][i%4];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.fontSize=(15+Math.random()*22)+'px';document.body.appendChild(h);}
 
@@ -198,11 +199,11 @@ wishNotes.forEach((note,index)=>{
   wishOverlay.classList.add('open');wishOverlay.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
  };
- note.addEventListener('click',showWish);
+ note.addEventListener('click',showWish);bindMobileTap(note,showWish);
  note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showWish();}});
 });
 function closeWish(){wishOverlay.classList.remove('open');wishOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-document.getElementById('closeWish').addEventListener('click',closeWish);
+document.getElementById('closeWish').addEventListener('click',closeWish);bindMobileTap(document.getElementById('closeWish'),closeWish);
 wishOverlay.addEventListener('click',e=>{if(e.target===wishOverlay||e.target.classList.contains('wish-backdrop'))closeWish();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classList.contains('open'))closeWish();});
 
@@ -213,8 +214,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
  const overlay=document.getElementById('photoOverlay');
  function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
  function close(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
- document.getElementById('clickMeButton').addEventListener('click',open);
- document.getElementById('closePhoto').addEventListener('click',close);
+ document.getElementById('clickMeButton').addEventListener('click',open);bindMobileTap(document.getElementById('clickMeButton'),open);
+ document.getElementById('closePhoto').addEventListener('click',close);bindMobileTap(document.getElementById('closePhoto'),close);
  overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('photo-backdrop'))close();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
 })();
@@ -258,7 +259,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
   });
   arena.appendChild(heart);
  }
- startBtn.addEventListener('click',()=>{
+ const beginHeartGame=()=>{
   clearInterval(timer);score=0;time=10;playing=true;
   scoreEl.textContent='0 / 10';timeEl.textContent='10s';
   statusEl.textContent='Catch those hearts, my love! 💗';
@@ -268,7 +269,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
    time--;timeEl.textContent=time+'s';
    if(time<=0){finish(score>=10);}
   },1000);
- });
+ };startBtn.addEventListener('click',beginHeartGame);bindMobileTap(startBtn,beginHeartGame);
 })();
 
 
@@ -284,7 +285,7 @@ function reset(){score=0;lives=5;wave=1;player.x=W/2;player.invuln=0;bullets=[];
 function loop(now){if(!running)return;const dt=Math.min(32,now-last);last=now;const step=dt/16.67;if(keys.ArrowLeft||keys.a||keys.A)player.x-=player.speed*step;if(keys.ArrowRight||keys.d||keys.D)player.x+=player.speed*step;player.x=Math.max(25,Math.min(W-25,player.x));if((keys[' ']||fireHeld)&&now-lastShot>180){bullets.push({x:player.x,y:player.y-20});lastShot=now;}
 chickens.forEach(ch=>{if(ch.alive){ch.x+=Math.sin(now/850+ch.phase)*.8*step;if(Math.random()<.00045*step)eggs.push({x:ch.x,y:ch.y+12});}});bullets.forEach(b=>b.y-=8*step);eggs.forEach(e=>e.y+=2.25*step);bullets=bullets.filter(b=>b.y>-10);eggs=eggs.filter(e=>e.y<H+20);
 bullets.forEach(b=>chickens.forEach(ch=>{if(ch.alive&&Math.abs(b.x-ch.x)<25&&Math.abs(b.y-ch.y)<25){ch.alive=false;b.y=-30;score+=10;scoreEl.textContent=score;}}));if(player.invuln>0)player.invuln-=dt;eggs.forEach(e=>{if(player.invuln<=0&&Math.abs(e.x-player.x)<27&&Math.abs(e.y-player.y)<28){e.y=H+50;lives--;livesEl.textContent='❤️'.repeat(lives)+'🖤'.repeat(5-lives);player.invuln=1800;}});if(lives<=0){draw();finish();return;}if(chickens.every(ch=>!ch.alive)){wave++;waveEl.textContent=wave;formation();eggs=[];status.textContent='Another wave?! You are doing brilliantly! ✨';}draw();raf=requestAnimationFrame(loop);}
-start.addEventListener('click',reset);window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;});window.addEventListener('keyup',e=>keys[e.key]=false);
+start.addEventListener('click',reset);bindMobileTap(start,reset);window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;});window.addEventListener('keyup',e=>keys[e.key]=false);
 function hold(id,key){
  const b=$(id);let active=false;
  const press=e=>{if(e){e.preventDefault();if(e.stopPropagation)e.stopPropagation();}active=true;if(key==='fire')fireHeld=true;else keys[key]=true;};
