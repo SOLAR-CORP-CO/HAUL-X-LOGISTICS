@@ -209,16 +209,25 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classLi
 
 
 
-/* Click Me photo popup */
+/* Click Me photo popup: robust pointer, touch and click support */
 (()=>{
- const overlay=document.getElementById('photoOverlay');
- const open=()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
- const close=()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';};
- const trigger=document.getElementById('clickMeButton'), closer=document.getElementById('closePhoto');
- trigger.addEventListener('click',open);bindMobileTap(trigger,open);
- closer.addEventListener('click',close);bindMobileTap(closer,close);
- overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('photo-backdrop'))close();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close();});
+ const setup=()=>{
+  const trigger=document.getElementById('clickMeButton');
+  const overlay=document.getElementById('photoOverlay');
+  const closer=document.getElementById('closePhoto');
+  if(!trigger||!overlay||!closer)return;
+  let opened=false;
+  const open=(e)=>{if(e)e.preventDefault();if(opened)return;opened=true;overlay.classList.add('open');overlay.style.display='flex';overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';};
+  const close=(e)=>{if(e)e.preventDefault();opened=false;overlay.classList.remove('open');overlay.style.display='none';overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';};
+  trigger.addEventListener('click',open);
+  trigger.addEventListener('touchend',open,{passive:false});
+  trigger.addEventListener('pointerup',e=>{if(e.pointerType==='touch')open(e);});
+  closer.addEventListener('click',close);
+  closer.addEventListener('touchend',close,{passive:false});
+  overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('photo-backdrop'))close();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened)close();});
+ };
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
 /* HEART CATCHER MINI-GAME */
 (()=>{
