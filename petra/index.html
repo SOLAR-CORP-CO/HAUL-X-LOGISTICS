@@ -42,6 +42,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>A painless and healthy year.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p></section>
 
+<section class="card center" id="ourSong"><div style="font-size:34px">🎧 ♡</div><h2>Our little song</h2><p>Press play and let this song keep you company while you celebrate. ♡</p><button id="playSong">Play our song ♫</button><div id="musicPlayer" style="max-width:420px;margin:18px auto 0"></div><p style="font-size:12px;opacity:.7">Music is played through YouTube.</p></section>
 <section class="card center"><p>One more little surprise for you...</p><button id="openSurprise">Click me 💗</button></section>
 <div class="surprise-overlay" id="surpriseOverlay" aria-hidden="true">
   <div class="surprise-backdrop"></div><div class="spark-layer" id="sparkLayer"></div>
@@ -59,6 +60,9 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 document.getElementById('wish').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';});
 document.getElementById('cake').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');});
 for(let i=0;i<16;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✿','🍓'][i%4];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.fontSize=(15+Math.random()*22)+'px';document.body.appendChild(h);}
+
+const playSong=document.getElementById('playSong');
+playSong.addEventListener('click',()=>{const player=document.getElementById('musicPlayer');if(!player.querySelector('iframe')){const frame=document.createElement('iframe');frame.width='100%';frame.height='236';frame.style.border='0';frame.style.borderRadius='18px';frame.allow='autoplay; encrypted-media; picture-in-picture; web-share';frame.allowFullscreen=true;frame.title='Headache by Asal';frame.src='https://www.youtube-nocookie.com/embed/F3oV5PqFWHc?autoplay=1&playsinline=1&loop=1&playlist=F3oV5PqFWHc';player.appendChild(frame);playSong.textContent='Music is playing ♡';}else{const frame=player.querySelector('iframe');frame.src=frame.src.includes('autoplay=1')?'https://www.youtube-nocookie.com/embed/F3oV5PqFWHc?playsinline=1&loop=1&playlist=F3oV5PqFWHc':'https://www.youtube-nocookie.com/embed/F3oV5PqFWHc?autoplay=1&playsinline=1&loop=1&playlist=F3oV5PqFWHc';playSong.textContent=frame.src.includes('autoplay=1')?'Play our song ♫':'Music is playing ♡';}});
 
 const overlay=document.getElementById('surpriseOverlay');
 const sparkLayer=document.getElementById('sparkLayer');
