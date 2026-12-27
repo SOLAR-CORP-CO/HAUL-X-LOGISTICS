@@ -71,6 +71,20 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 #chickenCanvas{display:block;width:100%;height:auto;touch-action:none}.chicken-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;background:#17142d70;color:#fff;text-align:center;backdrop-filter:blur(3px)}.chicken-overlay strong{font-size:clamp(22px,5vw,30px);color:#ffd6e9}.chicken-overlay span{max-width:390px;line-height:1.6;font-size:14px}.chicken-overlay.hidden{display:none}
 .chicken-controls{display:flex;justify-content:center;align-items:center;gap:14px;margin:12px auto}.chicken-controls button{min-width:64px;min-height:48px;border:1px solid #ffffffd9;border-radius:16px;background:linear-gradient(145deg,#ffffffd9,#f7c9dfb8);box-shadow:0 5px 0 #d99ab8,0 8px 18px #b96c9630;color:#9e3f70;font-weight:800;touch-action:none}.chicken-controls #chickenFire{min-width:112px;background:linear-gradient(145deg,#ffe5a8,#ffb8d2);color:#8c3d63}.chicken-controls button:active{transform:translateY(3px);box-shadow:0 2px 0 #d99ab8}
 @media(max-width:420px){.chicken-controls{gap:9px}.chicken-controls button{min-width:58px}}
+
+/* PETRA PHOTO SURPRISE + CONTINUOUS FIREWORKS */
+.clickme-card{text-align:center}
+.clickme-trigger{min-width:170px;font-size:17px;padding:14px 25px}
+.photo-overlay{position:fixed;inset:0;z-index:1500;display:none;align-items:center;justify-content:center;padding:16px}
+.photo-overlay.open{display:flex}
+.photo-backdrop{position:absolute;inset:0;background:rgba(35,12,31,.72);backdrop-filter:blur(12px)}
+.photo-dialog{position:relative;z-index:1;width:min(430px,100%);max-height:94dvh;overflow:auto;padding:18px;border:1px solid #ffffffed;border-radius:28px;background:linear-gradient(145deg,#fffafdeF,#f9dcebbd);box-shadow:0 25px 90px #160b1c88,inset 0 2px 0 #fff;text-align:center}
+.photo-dialog img{display:block;width:auto;height:auto;max-width:100%;max-height:68dvh;object-fit:contain;margin:4px auto 12px;border-radius:18px;box-shadow:0 12px 30px #52213d40}
+.photo-dialog h3{margin:8px 0;color:#c63c79}
+.photo-close{position:absolute;right:10px;top:10px;z-index:5;width:40px;height:40px;padding:0;border-radius:50%;font-size:27px;line-height:1;background:#ffffffed;color:#a22f68;box-shadow:0 4px 12px #6b345333}
+#fireworksCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.chicken-overlay{position:absolute}
+.chicken-overlay-close{position:absolute;right:10px;top:10px;width:36px;height:36px;padding:0;border-radius:50%;font-size:24px;background:#ffffffed;color:#a22f68}
 </style>
 </head>
 <body><main class="wrap">
@@ -88,6 +102,10 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <section class="card"><h2 class="center">Little things I wish for you</h2><div class="grid">
 <div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>A painless and healthy year.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p></section>
+
+<section class="card clickme-card" id="clickMeSection"><div style="font-size:38px">💗 ✨ 🎀</div><h2>A little surprise for you...</h2><p>There's something I wanted you to see, my love. ♡</p><button class="clickme-trigger" id="clickMeButton" type="button">Click me 💗</button></section>
+
+<div class="photo-overlay" id="photoOverlay" aria-hidden="true"><div class="photo-backdrop"></div><div class="photo-dialog" role="dialog" aria-modal="true" aria-labelledby="photoTitle"><button class="photo-close" id="closePhoto" type="button" aria-label="Close">×</button><canvas id="fireworksCanvas"></canvas><h3 id="photoTitle">My favourite girl ♡</h3><img src="petra-clickme.webp" alt="Petra smiling outdoors"><p>Sending you a sky full of little celebrations and all my love. Te iubesc! 💗</p></div></div>
 
 <div class="wish-overlay" id="wishOverlay" aria-hidden="true">
  <div class="wish-backdrop"></div>
@@ -120,7 +138,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  <div style="font-size:38px">🐔 🥚 🚀</div><h2>Penguin Invaders! 🐧</h2>
  <p class="game-intro">A tiny space mission! The penguins are invading. Dodge their eggs, shoot back, and protect your spaceship. ♡</p>
  <div class="game-stats"><div class="game-stat">SCORE<strong id="chickenScore">0</strong></div><div class="game-stat">LIVES<strong id="chickenLives">❤️❤️❤️</strong></div><div class="game-stat">WAVE<strong id="chickenWave">1</strong></div></div>
- <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><strong id="chickenOverlayTitle">Chicken invasion! 🐔</strong><span id="chickenOverlayText">Move your spaceship, shoot the chickens, and don't get hit by their eggs!</span></div></div>
+ <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><button class="chicken-overlay-close" id="closeChickenOverlay" type="button" aria-label="Close">×</button><strong id="chickenOverlayTitle">Chicken invasion! 🐔</strong><span id="chickenOverlayText">Move your spaceship, shoot the chickens, and don't get hit by their eggs!</span></div></div>
  <div class="chicken-controls"><button type="button" id="chickenLeft">◀</button><button type="button" id="chickenFire">FIRE ✦</button><button type="button" id="chickenRight">▶</button></div>
  <p class="game-status" id="chickenStatus" aria-live="polite">Use ← → or A / D to move, and SPACE to shoot. On a phone, use the buttons! 💗</p><button class="game-start" id="chickenStart">Start invasion ♡</button>
 </section>
@@ -163,6 +181,24 @@ document.getElementById('closeWish').addEventListener('click',closeWish);
 wishOverlay.addEventListener('click',e=>{if(e.target===wishOverlay||e.target.classList.contains('wish-backdrop'))closeWish();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classList.contains('open'))closeWish();});
 
+
+
+/* CLICK-ME PHOTO POPUP WITH NEVER-ENDING FIREWORK BURSTS */
+(()=>{
+ const overlay=document.getElementById('photoOverlay'),canvas=document.getElementById('fireworksCanvas'),ctx=canvas.getContext('2d');
+ let raf=0,lastBurst=0,particles=[],running=false;
+ const colors=['#ff5f9e','#ffd166','#fff1f7','#c7a2ff','#ff8b65','#ffffff'];
+ function resize(){const r=overlay.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.floor(r.width*d));canvas.height=Math.max(1,Math.floor(r.height*d));ctx.setTransform(d,0,0,d,0,0);}
+ function burst(w,h){const x=25+Math.random()*(w-50),y=24+Math.random()*(h*.52),color=colors[Math.floor(Math.random()*colors.length)],n=38+Math.floor(Math.random()*22);for(let i=0;i<n;i++){const a=Math.PI*2*i/n+Math.random()*.12,v=1.1+Math.random()*3.1;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:48+Math.random()*32,max:80,size:1.2+Math.random()*2.2,color});}}
+ function tick(now){if(!running)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);if(now-lastBurst>460){burst(w,h);lastBurst=now;}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.992;p.life--;ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowBlur=9;ctx.shadowColor=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1);}ctx.globalAlpha=1;ctx.shadowBlur=0;raf=requestAnimationFrame(tick);}
+ function open(){overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';resize();particles=[];running=true;lastBurst=0;cancelAnimationFrame(raf);raf=requestAnimationFrame(tick);}
+ function close(){running=false;cancelAnimationFrame(raf);particles=[];ctx.clearRect(0,0,canvas.width,canvas.height);overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ document.getElementById('clickMeButton').addEventListener('click',open);document.getElementById('closePhoto').addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay||e.target.classList.contains('photo-backdrop'))close();});
+ window.addEventListener('resize',()=>{if(running)resize();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(overlay.classList.contains('open'))close();else if(document.getElementById('wishOverlay').classList.contains('open'))closeWish();else if(!document.getElementById('chickenOverlay').classList.contains('hidden'))document.getElementById('chickenOverlay').classList.add('hidden');}});
+})();
+document.getElementById('closeChickenOverlay').addEventListener('click',()=>document.getElementById('chickenOverlay').classList.add('hidden'));
 
 /* HEART CATCHER MINI-GAME */
 (()=>{
