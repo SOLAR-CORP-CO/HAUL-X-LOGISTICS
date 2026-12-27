@@ -5,6 +5,25 @@
 <title>Petra's 17th Birthday ♡</title>
 <style>
 :root{--pink:#ff5f9e;--rose:#ffe3ee;--ink:#63384d}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Georgia,serif;background:radial-gradient(circle at 15% 10%,#fff 0 8%,transparent 9%),linear-gradient(145deg,#fff7fb,#ffe3ee);min-height:100vh;overflow-x:hidden}.wrap{max-width:850px;margin:auto;padding:28px 18px 70px}.hero{text-align:center;padding:62px 18px 40px}.eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial;color:#c45c85}.hero h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:18px 0;color:#d94380}.hero p{font-size:19px;line-height:1.6}.pill{display:inline-block;background:#ffffffa8;backdrop-filter:blur(12px);border:1px solid #ffffffc9;border-radius:99px;padding:10px 18px;color:#c04479}.card{background:#ffffffc9;border:1px solid #ffd1e2;border-radius:26px;padding:26px;margin:20px 0;box-shadow:0 12px 35px #d95c8614}.center{text-align:center}.cake{font-size:86px;cursor:pointer;display:inline-block;transition:.25s}.cake:hover{transform:translateY(-5px) rotate(-4deg)}button{border:1px solid #ffffffc9;background:linear-gradient(135deg,#ffffffa8,#ffffff45);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);color:#b93670;border-radius:99px;padding:13px 22px;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 8px 24px #d94c8730,inset 0 1px 0 #ffffffd9;transition:transform .2s,box-shadow .2s}button:hover{transform:translateY(-2px);box-shadow:0 12px 28px #d94c8740,inset 0 1px 0 #ffffffed}button:active{transform:scale(.97)}.letter{font-size:18px;line-height:1.85;white-space:pre-line}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}.note{background:#fff3f8;border-radius:20px;padding:20px;text-align:center;line-height:1.6}.note b{display:block;color:#d94380;margin-bottom:7px}.footer{text-align:center;padding:30px 10px;color:#b45b7e}.heart{position:fixed;bottom:-30px;animation:float 9s linear infinite;opacity:.45;pointer-events:none}@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}.hidden{display:none}
+
+.surprise-overlay{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:18px;overflow:hidden}
+.surprise-overlay.open{display:flex;animation:overlayIn .3s ease both}
+.surprise-backdrop{position:absolute;inset:0;background:rgba(58,24,52,.68);backdrop-filter:blur(9px)}
+.surprise-box{position:relative;z-index:2;width:min(440px,100%);max-height:92vh;overflow:auto;text-align:center;padding:28px 22px 24px;border:1px solid #ffffffc9;border-radius:30px;background:linear-gradient(145deg,#ffffffdf,#ffe8f2e8);backdrop-filter:blur(22px);box-shadow:0 25px 90px #210b2866;animation:popIn .5s cubic-bezier(.2,1.5,.4,1) both}
+.surprise-kicker{font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#bd5b83}
+.surprise-box h2{font-size:30px;color:#d94380;margin:10px 0 17px}
+.surprise-photo-wrap{width:min(210px,65vw);height:240px;margin:0 auto;border:5px solid #fff;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px #a33c6b30;transform:rotate(-2deg)}
+.surprise-photo{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.surprise-message{font-size:16px;line-height:1.65;margin:20px 2px 10px}
+.surprise-signoff{font-size:18px;color:#d94380;font-weight:bold}
+.close-surprise{position:absolute;right:12px;top:10px;width:38px;height:38px;padding:0;font-size:25px;line-height:1;color:#a83a6a}
+.spark-layer{position:absolute;inset:0;z-index:1;pointer-events:none}
+.spark{position:absolute;width:7px;height:7px;border-radius:50%;background:#fff4a8;box-shadow:0 0 9px 3px #ffb2dc,0 0 24px 8px #ff6fae;animation:sparkPop 1.5s ease-out forwards}
+@keyframes sparkPop{0%{transform:scale(.1);opacity:0}18%{opacity:1}100%{transform:scale(3.2);opacity:0}}
+@keyframes popIn{0%{transform:translateY(28px) scale(.75);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes overlayIn{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.surprise-overlay.open,.surprise-box,.spark{animation:none}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -22,9 +41,32 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <section class="card"><h2 class="center">17 little things I wish for you</h2><div class="grid">
 <div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>People who make you feel safe and valued.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p><p style="font-size:26px;color:#d94380">Forever your potato ♡</p></section>
+
+<section class="card center"><p>One more little surprise for you...</p><button id="openSurprise">Click me 💗</button></section>
+<div class="surprise-overlay" id="surpriseOverlay" aria-hidden="true">
+  <div class="surprise-backdrop"></div><div class="spark-layer" id="sparkLayer"></div>
+  <div class="surprise-box" role="dialog" aria-modal="true" aria-label="Birthday surprise">
+    <button class="close-surprise" id="closeSurprise" aria-label="Close">×</button>
+    <div class="surprise-kicker">a tiny surprise for my favourite girl</div>
+    <h2>Happiest 17th, Petra! ♡</h2>
+    <div class="surprise-photo-wrap"><img class="surprise-photo" src="data:image/webp;base64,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" alt="Petra"/></div>
+    <p class="surprise-message">I wish I could be there to celebrate with you. Until then, here's a sky full of fireworks, just for you. 🎆</p>
+    <div class="surprise-signoff">Te iubesc foarte foarte cel mai mult ♡</div>
+  </div>
+</div>
 <footer class="footer">... By Ryu Te iubesc foarte foarte cel mai mult ...</footer></main>
 <script>
 document.getElementById('wish').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';});
 document.getElementById('cake').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');});
 for(let i=0;i<16;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✿','🍓'][i%4];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.fontSize=(15+Math.random()*22)+'px';document.body.appendChild(h);}
+
+const overlay=document.getElementById('surpriseOverlay');
+const sparkLayer=document.getElementById('sparkLayer');
+function launchSparks(){sparkLayer.innerHTML='';for(let i=0;i<42;i++){const s=document.createElement('i');s.className='spark';s.style.left=(5+Math.random()*90)+'%';s.style.top=(5+Math.random()*88)+'%';s.style.animationDelay=(Math.random()*.8)+'s';s.style.background=['#fff4a8','#fff','#ffb9d8','#ffd2a6'][i%4];sparkLayer.appendChild(s);}}
+document.getElementById('openSurprise').addEventListener('click',()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';launchSparks();});
+function closeSurprise(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.getElementById('closeSurprise').addEventListener('click',closeSurprise);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeSurprise();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeSurprise();});
+
 </script></body></html>
