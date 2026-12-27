@@ -74,6 +74,19 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 .wish-dialog p{font-size:17px;line-height:1.75;margin:0;color:#75445c}
 .wish-close{position:absolute;right:12px;top:10px;width:36px;height:36px;padding:0;font-size:24px}
 
+
+/* TINY HEART-CATCHING GAME */
+.game-card{text-align:center}
+.game-intro{line-height:1.65}
+.game-stats{display:flex;justify-content:center;gap:24px;margin:16px 0;color:#a84675;font:600 14px Arial,sans-serif}
+.game-stat strong{display:block;font-size:22px;color:#d94380;margin-top:4px}
+.game-arena{position:relative;height:260px;max-width:560px;margin:18px auto 14px;border:1px solid #ffffffed;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 25% 25%,#ffffffb8,transparent 35%),linear-gradient(145deg,#ffe7f1aa,#e9dcff88);box-shadow:inset 0 2px 12px #fff9,0 10px 28px #c77ba51c;touch-action:manipulation}
+.game-target{position:absolute;display:grid;place-items:center;width:54px;height:54px;padding:0;border-radius:50%;font-size:28px;line-height:1;cursor:pointer;transition:left .16s ease,top .16s ease,transform .15s}
+.game-target:active{transform:scale(.82)}
+.game-status{min-height:28px;margin:10px 0 14px;color:#a84675;font-size:15px}
+.game-start{min-width:150px}
+@media(max-width:420px){.game-arena{height:230px}.game-stats{gap:16px}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -114,6 +127,22 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
     <div class="surprise-signoff">Te iubesc foarte foarte cel mai mult ♡</div>
   </div>
 </div>
+
+<section class="card game-card">
+ <div style="font-size:38px">💗 🍓 💗</div>
+ <h2>One tiny game for you!</h2>
+ <p class="game-intro">Catch 10 little hearts before the timer runs out. Every heart is one tiny hug from me. ♡</p>
+ <div class="game-stats">
+  <div class="game-stat">HEARTS<strong id="gameScore">0 / 10</strong></div>
+  <div class="game-stat">TIME<strong id="gameTime">20s</strong></div>
+ </div>
+ <div class="game-arena" id="gameArena" aria-label="Heart catching game area">
+  <div style="position:absolute;inset:0;display:grid;place-items:center;color:#c47b9c;pointer-events:none" id="gameHint">Tap start to play! ✨</div>
+ </div>
+ <p class="game-status" id="gameStatus" aria-live="polite">Ready, my little sardine? 🐧</p>
+ <button class="game-start" id="startGame">Start game ♡</button>
+</section>
+
 <footer class="footer">... By Ryu Te iubesc foarte foarte cel mai mult ...</footer></main>
 <script>
 function startBirthdaySong(){const player=document.getElementById('musicPlayer');if(player.querySelector('iframe'))return;const frame=document.createElement('iframe');frame.width='200';frame.height='200';frame.style.position='fixed';frame.style.left='-1000px';frame.style.top='0';frame.style.opacity='0';frame.style.pointerEvents='none';frame.style.border='0';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.title='Headache by Asal';frame.src='https://www.youtube-nocookie.com/embed/F3oV5PqFWHc?autoplay=1&playsinline=1&loop=1&playlist=F3oV5PqFWHc';player.appendChild(frame);}
@@ -161,5 +190,58 @@ function closeWish(){wishOverlay.classList.remove('open');wishOverlay.setAttribu
 document.getElementById('closeWish').addEventListener('click',closeWish);
 wishOverlay.addEventListener('click',e=>{if(e.target===wishOverlay||e.target.classList.contains('wish-backdrop'))closeWish();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classList.contains('open'))closeWish();});
+
+
+/* HEART CATCHER MINI-GAME */
+(()=>{
+ const arena=document.getElementById('gameArena');
+ const scoreEl=document.getElementById('gameScore');
+ const timeEl=document.getElementById('gameTime');
+ const statusEl=document.getElementById('gameStatus');
+ const hint=document.getElementById('gameHint');
+ const startBtn=document.getElementById('startGame');
+ let score=0,time=20,timer=null,playing=false;
+ const emojis=['💗','💖','💕','💘','💝'];
+ function moveHeart(el){
+  const maxX=Math.max(0,arena.clientWidth-58),maxY=Math.max(0,arena.clientHeight-58);
+  el.style.left=Math.round(Math.random()*maxX)+'px';
+  el.style.top=Math.round(Math.random()*maxY)+'px';
+ }
+ function finish(won){
+  playing=false;clearInterval(timer);timer=null;
+  arena.querySelectorAll('.game-target').forEach(el=>el.remove());
+  hint.textContent=won?'You did it! 💗':'Time is up! 💗';
+  hint.style.display='grid';
+  statusEl.textContent=won?'You caught all 10 hearts! Sending you 10,000 virtual hugs. Te iubesc! ♡':'So close! Every heart was still a little hug from me. Try once more?';
+  startBtn.textContent='Play again ♡';
+ }
+ function spawn(){
+  const old=arena.querySelector('.game-target');if(old)old.remove();
+  const heart=document.createElement('button');
+  heart.type='button';heart.className='game-target';heart.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  heart.setAttribute('aria-label','Catch this heart');
+  moveHeart(heart);
+  heart.addEventListener('click',()=>{
+   if(!playing)return;
+   score++;scoreEl.textContent=score+' / 10';
+   if(score>=10){finish(true);return;}
+   moveHeart(heart);
+   heart.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:180});
+   statusEl.textContent=['A little hug for you! ♡','Another one! You are quick! ✨','Keep going, pretty girl! 🍓'][score%3];
+  });
+  arena.appendChild(heart);
+ }
+ startBtn.addEventListener('click',()=>{
+  clearInterval(timer);score=0;time=20;playing=true;
+  scoreEl.textContent='0 / 10';timeEl.textContent='20s';
+  statusEl.textContent='Catch those hearts, my love! 💗';
+  hint.style.display='none';startBtn.textContent='Playing...';
+  spawn();
+  timer=setInterval(()=>{
+   time--;timeEl.textContent=time+'s';
+   if(time<=0){finish(score>=10);}
+  },1000);
+ });
+})();
 
 </script></body></html>
