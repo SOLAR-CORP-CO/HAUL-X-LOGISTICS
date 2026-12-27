@@ -353,7 +353,7 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
  const ctx=canvas.getContext('2d');
  const KEY='petraBirthdayMemory_v1';
  let drawing=false,lastPoint=null,undoStack=[];
- ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#c94f86';
+ ctx.fillStyle='#fffdfd';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#c94f86';
  function point(e){
   const r=canvas.getBoundingClientRect();
   return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
@@ -369,7 +369,7 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
   const previous=undoStack.pop();if(!previous)return;
   const img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);};img.src=previous;
  });
- document.getElementById('memoryClear').addEventListener('click',()=>{snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);status.textContent='Drawing cleared. Save when you are ready. ♡';});
+ document.getElementById('memoryClear').addEventListener('click',()=>{snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fffdfd';ctx.fillRect(0,0,canvas.width,canvas.height);status.textContent='Drawing cleared. Save when you are ready. ♡';});
  document.getElementById('memorySave').addEventListener('click',()=>{
   try{
    const payload={text:writing.value,drawing:canvas.toDataURL('image/jpeg',.78),savedAt:new Date().toISOString()};
