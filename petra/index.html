@@ -127,6 +127,18 @@ animation:surprisePixelBlink 1.8s steps(2,end) infinite}
 .surprise-panel img{display:block;width:auto;height:auto;max-width:100%;max-height:76vh;max-height:76dvh;object-fit:contain;margin:8px auto 12px;border-radius:18px}
 .surprise-close{position:absolute;right:10px;top:10px;z-index:2;width:42px;height:42px;padding:0;border-radius:50%;font-size:27px;line-height:1}
 @media(max-width:600px){.surprise-panel{padding:28px 12px 16px;border-radius:22px}.surprise-panel img{max-height:70vh;max-height:70dvh}}
+
+/* Petra's saved note and drawing space */
+.memory-box{text-align:center}
+.memory-box .memory-intro{line-height:1.7;max-width:620px;margin:0 auto 18px}
+.memory-writing{display:block;width:100%;min-height:125px;resize:vertical;padding:16px;border:1px solid #edc5d8;border-radius:18px;background:#ffffffb8;color:#63384d;font:16px/1.6 Georgia,serif;outline:none;box-shadow:inset 0 2px 8px #b85c8510}
+.memory-writing:focus{border-color:#dc83ac;box-shadow:0 0 0 3px #f6c8dc88}
+.memory-canvas-wrap{margin:16px 0 12px;padding:10px;border:1px solid #edc5d8;border-radius:20px;background:#ffffffb8;box-shadow:inset 0 2px 8px #b85c8510}
+#memoryCanvas{display:block;width:100%;height:auto;aspect-ratio:2/1;background:#fffdfd;border:1px dashed #e6b8cc;border-radius:13px;touch-action:none;cursor:crosshair}
+.memory-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:14px 0 8px}
+.memory-actions button{min-width:120px}
+.memory-status{min-height:24px;margin:10px 0 0;color:#a84675;font:14px Arial,sans-serif}
+@media(max-width:480px){.memory-actions button{flex:1;min-width:0}.memory-writing{font-size:15px}}
 </style>
 </head>
 <body><main class="wrap">
@@ -147,7 +159,7 @@ Happy birthday, my love. I wish I could be there beside you today, give you the 
 
 I hope seventeen brings you happiness, new adventures, peaceful days, and all the tiny things that make your heart feel warm. Even from far away, I'm cheering for you and I'm so grateful that our paths crossed.
 
-Thank you for being you. You are my favourite person, my little sardine, and my mommie. I hope you never forget how special you are to me.
+Thank you for being you. You are my favourite person and my mommie. I hope you never forget how special you are to me.
 
 I love you. Today, tomorrow, and in all the little ordinary moments in between. ♡</p></section>
 <section class="card"><h2 class="center">Little things I wish for you</h2><div class="grid">
@@ -192,6 +204,22 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  <p class="game-status" id="chickenStatus" aria-live="polite">Use ← → or A / D to move, and SPACE to shoot. On a phone, use the buttons! 💗</p><button class="game-start" id="chickenStart">Start invasion ♡</button>
 </section>
 
+
+<section class="card memory-box" id="petraMemoryBox">
+ <div style="font-size:38px">💌 ✏️ 🎨</div>
+ <h2>Leave a little piece of you here</h2>
+ <p class="memory-intro">Write me a message, draw something silly, or leave a tiny memory. This little space is yours. ♡</p>
+ <label for="memoryWriting" style="display:block;text-align:left;margin:12px 2px 8px;color:#a84675;font-weight:600">Write something...</label>
+ <textarea class="memory-writing" id="memoryWriting" placeholder="A note, a thought, a secret, anything you want me to read..."></textarea>
+ <label style="display:block;text-align:left;margin:16px 2px 8px;color:#a84675;font-weight:600">Or draw something below 🎀</label>
+ <div class="memory-canvas-wrap"><canvas id="memoryCanvas" width="1200" height="600" aria-label="Drawing area"></canvas></div>
+ <div class="memory-actions">
+  <button type="button" id="memorySave">Save my little note ♡</button>
+  <button type="button" id="memoryUndo">Undo</button>
+  <button type="button" id="memoryClear">Clear drawing</button>
+ </div>
+ <p class="memory-status" id="memoryStatus" aria-live="polite">Your note and drawing stay saved in this browser on this device. ♡</p>
+</section>
 <footer class="footer">... By Ryu Te iubesc foarte foarte cel mai mult ...</footer></main>
 <script>
 function bindMobileTap(el,handler){if(!el)return;el.addEventListener('touchend',e=>{e.preventDefault();handler(e);},{passive:false});}
@@ -315,6 +343,45 @@ function hold(id,key){
 }
 const closeChickenIntro=()=>document.getElementById('chickenOverlay').classList.add('hidden');document.getElementById('closeChickenOverlay').addEventListener('click',closeChickenIntro);bindMobileTap(document.getElementById('closeChickenOverlay'),closeChickenIntro);
 hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
+
+/* Personal note and drawing pad. Saves in this browser on this device. */
+(()=>{
+ const canvas=document.getElementById('memoryCanvas');
+ const writing=document.getElementById('memoryWriting');
+ const status=document.getElementById('memoryStatus');
+ if(!canvas||!writing||!status)return;
+ const ctx=canvas.getContext('2d');
+ const KEY='petraBirthdayMemory_v1';
+ let drawing=false,lastPoint=null,undoStack=[];
+ ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#c94f86';
+ function point(e){
+  const r=canvas.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+ }
+ function snapshot(){try{undoStack.push(canvas.toDataURL('image/jpeg',.72));if(undoStack.length>12)undoStack.shift();}catch(e){}}
+ function start(e){e.preventDefault();snapshot();drawing=true;lastPoint=point(e);try{canvas.setPointerCapture(e.pointerId);}catch(err){}ctx.beginPath();ctx.arc(lastPoint.x,lastPoint.y,2.5,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill();}
+ function move(e){if(!drawing)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.lineTo(p.x,p.y);ctx.stroke();lastPoint=p;}
+ function stop(e){if(!drawing)return;drawing=false;lastPoint=null;}
+ canvas.addEventListener('pointerdown',start);
+ canvas.addEventListener('pointermove',move);
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,stop));
+ document.getElementById('memoryUndo').addEventListener('click',()=>{
+  const previous=undoStack.pop();if(!previous)return;
+  const img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);};img.src=previous;
+ });
+ document.getElementById('memoryClear').addEventListener('click',()=>{snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);status.textContent='Drawing cleared. Save when you are ready. ♡';});
+ document.getElementById('memorySave').addEventListener('click',()=>{
+  try{
+   const payload={text:writing.value,drawing:canvas.toDataURL('image/jpeg',.78),savedAt:new Date().toISOString()};
+   localStorage.setItem(KEY,JSON.stringify(payload));
+   status.textContent='Saved on this device in this browser. You can come back to it here. 💗';
+  }catch(err){status.textContent='Your browser could not save this yet. Try a shorter drawing or free up browser storage.';}
+ });
+ try{
+  const saved=localStorage.getItem(KEY);
+  if(saved){const data=JSON.parse(saved);writing.value=data.text||'';if(data.drawing){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);img.src=data.drawing;}status.textContent='Your last saved note and drawing are back. ♡';}
+ }catch(err){status.textContent='Write or draw your message, then tap Save. ♡';}
+})();
 </script>
 <div class="surprise-layer" id="birthdaySurpriseLayer" aria-hidden="true">
  <div class="surprise-shade" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','true');document.body.style.overflow='';"></div>
