@@ -413,9 +413,9 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 
 
 <section class="card chicken-card" id="chickenGame">
- <div style="font-size:38px">🐔 🥚 🚀</div><h2>Penguin Invaders! 🐧</h2>
+ <div style="font-size:38px">😛 💝 🐧</div><h2>Penguin Invasion! 🐧</h2>
  <div class="game-stats"><div class="game-stat">SCORE<strong id="chickenScore">0</strong></div><div class="game-stat">LIVES<strong id="chickenLives">❤️❤️❤️</strong></div><div class="game-stat">WAVE<strong id="chickenWave">1</strong></div></div>
- <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><button class="chicken-overlay-close" id="closeChickenOverlay" type="button" aria-label="Close">×</button><strong id="chickenOverlayTitle">Chicken invasion! 🐔</strong><span id="chickenOverlayText">Move your spaceship, shoot the chickens, and don't get hit by their eggs!</span></div></div>
+ <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><strong id="chickenOverlayTitle">Penguin invasion! 🐧</strong><span id="chickenOverlayText">Move your spaceship, shoot the penguins, and don't get hit by their hearts!</span></div></div>
  <div class="chicken-controls"><button type="button" id="chickenLeft">◀</button><button type="button" id="chickenFire">FIRE ✦</button><button type="button" id="chickenRight">▶</button></div>
  <p class="game-status" id="chickenStatus" aria-live="polite"></p><button class="game-start" id="chickenStart">Start invasion ♡</button>
 </section>
@@ -775,7 +775,7 @@ function hold(id,key){
  b.addEventListener('mousedown',press);['mouseup','mouseleave'].forEach(ev=>b.addEventListener(ev,release));
  b.addEventListener('contextmenu',e=>e.preventDefault());
 }
-const closeChickenIntro=()=>document.getElementById('chickenOverlay').classList.add('hidden');document.getElementById('closeChickenOverlay').addEventListener('click',closeChickenIntro);bindMobileTap(document.getElementById('closeChickenOverlay'),closeChickenIntro);
+
 hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
 
 /* Personal note and drawing pad. Saves in this browser on this device. */
