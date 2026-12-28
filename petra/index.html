@@ -244,7 +244,7 @@ img,canvas,iframe,video{max-width:100%}
 .bloxx-card .game-stats{margin-bottom:10px}
 
 
-/* Our little potato virtual pet */
+/* Your Pingu virtual pet */
 .potato-card{text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 18%,#fff 0,transparent 52%),linear-gradient(145deg,#fff8e9cc,#ffe5efcc)}
 .potato-stage{max-width:520px;margin:18px auto;padding:22px 12px 16px;border:1px solid #fff;border-radius:26px;background:linear-gradient(160deg,#ffffffa8,#f9dce9a8);box-shadow:inset 0 2px 14px #fff9,0 12px 30px #c77ba51c}
 .potato-character{font-size:clamp(88px,22vw,132px);line-height:1.35;display:inline-block;filter:drop-shadow(0 12px 8px #9c6b4b22);animation:potatoBob 2.8s ease-in-out infinite;transform-origin:50% 85%}
@@ -442,12 +442,12 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  <button class="game-start" type="button" id="bloxxRestart">Start building ♡</button>
 </section>
 
-<section class="card potato-card" id="littlePotatoGame">
- <div style="font-size:36px">🥔 💗 🌱</div>
- <h2>Our little potato</h2>
+<section class="card potato-card" id="yourPinguGame">
+ <div style="font-size:36px">🐧 💗 ❄️</div>
+ <h2>Your Pingu 🐧</h2>
 
  <div class="potato-stage">
-  <div class="potato-character" id="potatoCharacter" aria-label="Your little potato">🥔</div>
+  <div class="potato-character" id="potatoCharacter" aria-label="Your Pingu">🐧</div>
   <div class="potato-face" id="potatoFace">˶ᵔ ᵕ ᵔ˶</div>
   <div class="potato-stats">
    <div class="potato-stat"><label>🍓 HUNGER <span id="potatoHungerText">75%</span></label><div class="potato-meter"><span id="potatoHunger"></span></div></div>
@@ -456,12 +456,12 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
    <div class="potato-stat"><label>✨ LOVE <span id="potatoLoveText">0</span></label><div class="potato-meter"><span id="potatoLove"></span></div></div>
   </div>
   <div class="potato-actions">
-   <button type="button" id="potatoFeed">🍓 Feed potato</button>
+   <button type="button" id="potatoFeed">🐟 Feed Pingu</button>
    <button type="button" id="potatoCuddle">🫂 Cuddle</button>
    <button type="button" id="potatoPlay">🧸 Play together</button>
    <button type="button" id="potatoNap">🌙 Nap time</button>
   </div>
-  <p class="potato-message" id="potatoMessage" aria-live="polite">Your potato is waiting for its mommie ♡</p>
+  <p class="potato-message" id="potatoMessage" aria-live="polite">Your Pingu is waiting for its mommie ♡</p>
  </div>
 </section>
 
@@ -624,7 +624,7 @@ document.getElementById('birthdayPause').addEventListener('click',()=>{
  document.getElementById('birthdayPause').textContent=birthdayPaused?'Resume birthday song ▶':'Pause birthday song ⏸';
 });
 
-// Our little potato: a tiny, self-contained virtual pet.
+// Your Pingu: a tiny, self-contained virtual pet.
 (()=>{
  const $=id=>document.getElementById(id);
  const defaults={hunger:75,happy:80,energy:85,love:0};
@@ -639,10 +639,10 @@ document.getElementById('birthdayPause').addEventListener('click',()=>{
   try{localStorage.setItem('petraLittlePotato_v1',JSON.stringify(pet));}catch(e){}
  }
  function act(message,changes){Object.keys(changes).forEach(k=>pet[k]=clamp(pet[k]+changes[k]));$('potatoMessage').textContent=message;render();}
- $('potatoFeed').addEventListener('click',()=>act('Nom nom! Your potato says thank you, mommie 🍓',{hunger:24,happy:5,energy:3,love:2}));
- $('potatoCuddle').addEventListener('click',()=>act('Your potato feels so safe in your hugs 🥹💗',{happy:17,energy:2,love:5}));
- $('potatoPlay').addEventListener('click',()=>{if(pet.energy<12){$('potatoMessage').textContent='Your potato is too sleepy to play. Let it nap first 🌙';return;}act('Best playdate ever! Your potato is giggling 🧸',{happy:22,energy:-16,hunger:-8,love:4});});
- $('potatoNap').addEventListener('click',()=>act('Shhh... your little potato is having a cosy nap 🌙',{energy:30,happy:4,hunger:-3,love:1}));
+ $('potatoFeed').addEventListener('click',()=>act('Nom nom! Pingu says thank you, mommie 🐟',{hunger:24,happy:5,energy:3,love:2}));
+ $('potatoCuddle').addEventListener('click',()=>act('Pingu feels so safe in your hugs 🥹💗',{happy:17,energy:2,love:5}));
+ $('potatoPlay').addEventListener('click',()=>{if(pet.energy<12){$('potatoMessage').textContent='Pingu is too sleepy to play. Let it nap first 🌙';return;}act('Best playdate ever! Pingu is giggling 🧸',{happy:22,energy:-16,hunger:-8,love:4});});
+ $('potatoNap').addEventListener('click',()=>act('Shhh... your little Pingu is having a cosy nap 🌙',{energy:30,happy:4,hunger:-3,love:1}));
  render();
  window.setInterval(()=>{pet.hunger=clamp(pet.hunger-1);pet.energy=clamp(pet.energy-0.5);if(pet.hunger<25||pet.energy<15)pet.happy=clamp(pet.happy-1);render();},45000);
 })();
