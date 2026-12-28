@@ -176,6 +176,33 @@ body{-webkit-overflow-scrolling:touch;overflow-y:auto!important;overscroll-behav
  .heart{animation:none}
  .wish-overlay.open,.wish-dialog{animation:none}
 }
+
+/* Keep the page inside the phone screen without trapping vertical scrolling */
+html{
+ width:100%;
+ max-width:100%;
+ overflow-x:clip!important;
+ overflow-y:auto!important;
+ overscroll-behavior-x:none;
+}
+body{
+ width:100%;
+ max-width:100%;
+ overflow-x:clip!important;
+ overflow-y:visible!important;
+ overscroll-behavior-x:none;
+ overscroll-behavior-y:auto;
+ touch-action:pan-y pinch-zoom;
+}
+.wrap,main,.card,.hero{max-width:100%}
+img,canvas,iframe,video{max-width:100%}
+.surprise-layer,.wish-overlay{overscroll-behavior:contain}
+.surprise-panel,.wish-dialog{overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
+@media(max-width:700px){
+ html,body{overflow-x:clip!important}
+ .wrap{overflow:visible}
+}
+
 </style>
 </head>
 <body><main class="wrap">
