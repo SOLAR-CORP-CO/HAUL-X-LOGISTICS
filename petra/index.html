@@ -301,6 +301,28 @@ img,canvas,iframe,video{max-width:100%}
 @media(prefers-reduced-motion:reduce){.fritzu-cat .cat-body,.fritzu-cat .cat-tail,.fritzu-cat .cat-eyes{animation:none}}
 @media(prefers-reduced-motion:reduce){.clock-heart{animation:none}.sealed-letter-button:hover .envelope-art{transition:none}}
 
+
+/* Lightweight rendering polish: preserve the design while reducing mobile GPU work. */
+@media(max-width:700px){
+ body:before,body:after{filter:none;box-shadow:none;opacity:.45}
+ .card,.note,.pill,.world-clock-card,button{
+  -webkit-backdrop-filter:blur(9px) saturate(125%);
+  backdrop-filter:blur(9px) saturate(125%);
+ }
+ .card,.note{
+  box-shadow:0 8px 22px rgba(166,91,132,.10),inset 0 1px 0 rgba(255,255,255,.8);
+ }
+ button{box-shadow:0 7px 16px rgba(199,91,139,.16),inset 0 1px 0 rgba(255,255,255,.8)}
+ .wish-backdrop,.surprise-shade{backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+}
+@media(hover:none){
+ .card:hover,.note:hover,button:hover{box-shadow:inherit}
+ .card:after{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body><main class="wrap">
