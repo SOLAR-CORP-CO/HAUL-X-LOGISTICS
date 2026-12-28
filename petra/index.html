@@ -118,6 +118,17 @@ animation:surprisePixelBlink 1.8s steps(2,end) infinite}
 @keyframes surprisePixelBlink{0%,18%,22%,58%,62%,100%{opacity:.18}20%,60%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.surprise-button:after,.surprise-card:after{animation:none;opacity:.55}}
 
+
+/* A second little gift: blue flowers and forget-me-nots */
+.flowers-button{min-width:190px;font-size:17px;padding:15px 26px;background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(208,225,255,.5));color:#42669d;box-shadow:0 12px 24px #6c8fc52b,0 3px 7px #6c8fc518,inset 0 2px 1px #fff}
+.flowers-layer .surprise-shade{background:rgba(13,26,54,.68)}
+.flowers-panel{background:linear-gradient(145deg,#fbfdffef,#e5efffdc,#f6f4ffed);border-color:#fff;box-shadow:0 25px 90px #101d3d66,inset 0 2px 0 #fff}
+.flowers-panel h3{color:#5477b2;margin:8px 30px 12px;font-size:25px}
+.flowers-panel p{color:#40577e;font-size:17px;line-height:1.75;margin:8px 10px 4px}
+.flowers-art{display:block;width:min(100%,370px);height:auto;margin:8px auto 12px;filter:drop-shadow(0 12px 16px #6684ad30);border-radius:20px}
+.flowers-panel .surprise-close{color:#5274a9}
+@media(prefers-reduced-motion:reduce){.flowers-button{transition:none}}
+
 .surprise-card{text-align:center}
 .surprise-button{min-width:190px;font-size:17px;padding:15px 26px}
 .surprise-layer{position:fixed;inset:0;z-index:5000;display:none;align-items:center;justify-content:center;padding:16px}
@@ -229,6 +240,8 @@ img,canvas,iframe,video{max-width:100%}
  <h2>A little surprise for you...</h2>
  <p>I saved something special just for you, my love. ♡</p>
  <button class="surprise-button" id="openBirthdaySurprise" type="button" onclick="openBirthdaySurprise();">Open your surprise 💗</button>
+ <div style="height:14px"></div>
+ <button class="flowers-button" id="openFlowers" type="button" onclick="openFlowersPopup();">Flowers 💐</button>
 </section>
 
 
@@ -332,10 +345,39 @@ function closeBirthdaySurprise(){
 }
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){
+  const flowers=document.getElementById('flowersLayer');
+  if(flowers&&flowers.getAttribute('aria-hidden')==='false')closeFlowersPopup();
   const layer=document.getElementById('birthdaySurpriseLayer');
   if(layer&&layer.getAttribute('aria-hidden')==='false')closeBirthdaySurprise();
  }
 });
+
+
+function openFlowersPopup(){
+ const layer=document.getElementById('flowersLayer');
+ layer.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ const old=document.getElementById('flowersSongPlayer');
+ if(old)old.remove();
+ const frame=document.createElement('iframe');
+ frame.id='flowersSongPlayer';
+ frame.width='200';frame.height='200';
+ frame.title='Flowers background music';
+ frame.tabIndex=-1;
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:fixed;left:-10000px;top:0;width:200px;height:200px;opacity:0;pointer-events:none;border:0;';
+ frame.allow='autoplay; encrypted-media';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/K2462RuH5vM?autoplay=1&playsinline=1&controls=0&rel=0';
+ document.body.appendChild(frame);
+}
+function closeFlowersPopup(){
+ const layer=document.getElementById('flowersLayer');
+ layer.setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+ const player=document.getElementById('flowersSongPlayer');
+ if(player)player.remove();
+}
 
 function startBirthdaySong(){const player=document.getElementById('musicPlayer');if(player.querySelector('iframe'))return;const frame=document.createElement('iframe');frame.width='200';frame.height='200';frame.style.position='fixed';frame.style.left='-1000px';frame.style.top='0';frame.style.opacity='0';frame.style.pointerEvents='none';frame.style.border='0';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.title='Headache by Asal';frame.src='https://www.youtube-nocookie.com/embed/F3oV5PqFWHc?autoplay=1&playsinline=1&loop=1&playlist=F3oV5PqFWHc';player.appendChild(frame);}
 const makeWish=()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';startBirthdaySong();};document.getElementById('wish').addEventListener('click',makeWish);bindMobileTap(document.getElementById('wish'),makeWish);
@@ -510,4 +552,53 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
   <p>My beautiful girl. I hope you never forget how loved you are. Te iubesc foarte foarte cel mai mult. 💗</p>
  </div>
 </div>
+
+<div class="surprise-layer flowers-layer" id="flowersLayer" aria-hidden="true">
+ <div class="surprise-shade" onclick="closeFlowersPopup();"></div>
+ <div class="surprise-panel flowers-panel" role="dialog" aria-modal="true" aria-labelledby="flowersTitle">
+  <button class="surprise-close" type="button" aria-label="Close" onclick="closeFlowersPopup();">×</button>
+  <div class="surprise-ribbon" style="color:#5477b2;border-color:#fff">A LITTLE BOUQUET FOR YOU</div>
+  <h3 id="flowersTitle">A bouquet, just for you ♡</h3>
+  <svg class="flowers-art" viewBox="0 0 420 500" role="img" aria-label="A beautiful bouquet of blue flowers and tiny forget-me-nots wrapped in pale blue paper">
+   <defs>
+    <linearGradient id="paperBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#dce9ff"/><stop offset="1" stop-color="#a9c5ed"/></linearGradient>
+    <linearGradient id="stemBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#789b82"/><stop offset="1" stop-color="#426e68"/></linearGradient>
+    <radialGradient id="petalBlue"><stop stop-color="#fff"/><stop offset="1" stop-color="#7fa9e6"/></radialGradient>
+    <g id="forget"><g fill="#8fb5eb"><ellipse cy="-9" rx="4.2" ry="7"/><ellipse cy="-9" rx="4.2" ry="7" transform="rotate(72)"/><ellipse cy="-9" rx="4.2" ry="7" transform="rotate(144)"/><ellipse cy="-9" rx="4.2" ry="7" transform="rotate(216)"/><ellipse cy="-9" rx="4.2" ry="7" transform="rotate(288)"/></g><circle r="3.1" fill="#f7df91"/></g>
+    <g id="bigBloom"><g fill="url(#petalBlue)" stroke="#d8e8ff" stroke-width="1"><ellipse cy="-25" rx="13" ry="26"/><ellipse cy="-25" rx="13" ry="26" transform="rotate(45)"/><ellipse cy="-25" rx="13" ry="26" transform="rotate(90)"/><ellipse cy="-25" rx="13" ry="26" transform="rotate(135)"/><ellipse cy="-25" rx="13" ry="26" transform="rotate(180)"/><ellipse cy="-25" rx="13" ry="26" transform="rotate(225)"/><ellipse cy="-25" rx="13" ry="26" transform="rotate(270)"/><ellipse cy="-25" rx="13" ry="26" transform="rotate(315)"/></g><circle r="12" fill="#e9c77a"/><circle r="5" fill="#fff4ce"/></g>
+   </defs>
+   <path d="M105 272 Q68 360 42 438 L380 438 Q350 360 315 272Z" fill="url(#paperBlue)" stroke="#c2d6f2" stroke-width="2"/>
+   <path d="M105 272 Q170 340 210 455 Q230 360 315 272" fill="#f9fcff" opacity=".72"/>
+   <path d="M210 385 Q160 430 140 480 Q210 458 280 480 Q255 430 210 385Z" fill="#9bb8e4" opacity=".9"/>
+   <path d="M155 424 Q210 390 265 424 Q238 450 210 455 Q180 450 155 424Z" fill="#789bd0"/>
+   <path d="M210 425 Q180 462 160 488 Q210 478 260 488 Q240 460 210 425Z" fill="#dce8f8"/>
+   <g stroke="url(#stemBlue)" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M210 386 Q150 260 92 105"/><path d="M215 388 Q205 245 206 66"/><path d="M220 390 Q265 250 338 110"/><path d="M205 390 Q120 280 145 145"/><path d="M224 390 Q300 290 282 155"/><path d="M208 390 Q180 250 45 190"/><path d="M226 390 Q260 270 385 205"/>
+   </g>
+   <g fill="#6e9c82"><path d="M140 285q-45-40-63-5q35 32 63 5"/><path d="M274 300q45-48 69-12q-29 39-69 12"/><path d="M178 330q-45-36-60-5q33 31 60 5"/><path d="M247 336q44-40 61-6q-34 31-61 6"/></g>
+   <g transform="translate(92 105) scale(1.02)"><use href="#bigBloom"/></g>
+   <g transform="translate(206 66) scale(1.12)"><use href="#bigBloom"/></g>
+   <g transform="translate(338 110) scale(.98)"><use href="#bigBloom"/></g>
+   <g transform="translate(145 145) scale(.8)"><use href="#bigBloom"/></g>
+   <g transform="translate(282 155) scale(.83)"><use href="#bigBloom"/></g>
+   <g transform="translate(45 190) scale(.7)"><use href="#bigBloom"/></g>
+   <g transform="translate(385 205) scale(.7)"><use href="#bigBloom"/></g>
+   <g fill="none" stroke="#6d987e" stroke-width="1.7">
+    <path d="M90 300Q35 260 40 220M115 330Q62 300 70 250M300 330Q360 295 360 250M270 320Q340 265 330 220M170 345Q120 310 105 270M250 350Q300 315 315 270"/>
+   </g>
+   <g>
+    <use href="#forget" transform="translate(55 225) scale(1.05)"/><use href="#forget" transform="translate(67 244) scale(.8)"/><use href="#forget" transform="translate(83 215) scale(.9)"/><use href="#forget" transform="translate(110 250) scale(.8)"/>
+    <use href="#forget" transform="translate(120 190) scale(.85)"/><use href="#forget" transform="translate(132 218) scale(.75)"/><use href="#forget" transform="translate(160 230) scale(.9)"/>
+    <use href="#forget" transform="translate(240 205) scale(.8)"/><use href="#forget" transform="translate(255 230) scale(1)"/><use href="#forget" transform="translate(275 215) scale(.8)"/>
+    <use href="#forget" transform="translate(300 240) scale(.9)"/><use href="#forget" transform="translate(330 225) scale(1)"/><use href="#forget" transform="translate(355 240) scale(.8)"/>
+    <use href="#forget" transform="translate(190 160) scale(.75)"/><use href="#forget" transform="translate(220 185) scale(.9)"/><use href="#forget" transform="translate(185 250) scale(.8)"/>
+    <use href="#forget" transform="translate(90 175) scale(.8)"/><use href="#forget" transform="translate(310 175) scale(.85)"/><use href="#forget" transform="translate(365 180) scale(.75)"/>
+   </g>
+   <path d="M210 429c-24-25-65-20-55 7c7 18 36 23 55 7c19 16 48 11 55-7c10-27-31-32-55-7Z" fill="#8eaddb" stroke="#6687bb" stroke-width="2"/>
+   <path d="M210 434q-42 16-58 45q42-9 58-45q16 36 58 45q-16-29-58-45Z" fill="#b5cbed"/>
+  </svg>
+  <p>I cannot physically give you flowers but this is the closest of what i can give to you as of right now</p>
+ </div>
+</div>
+
 </body></html>
