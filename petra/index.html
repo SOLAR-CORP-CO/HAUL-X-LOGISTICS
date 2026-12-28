@@ -76,8 +76,8 @@ button:active{transform:translateY(1px) scale(.97);box-shadow:0 4px 10px #c75b8b
 .wish-overlay.open{display:flex!important}
 .wish-dialog{margin:auto!important;transform-origin:center center;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .chicken-overlay.hidden{display:none!important}
-html{width:100%;overflow-x:hidden}
-body{width:100%;overflow-x:hidden}
+html{width:100%;overflow-x:hidden;overflow-y:auto!important}
+body{width:100%;overflow-x:hidden;overflow-y:auto!important}
 button{touch-action:manipulation}
 @media(max-width:600px){
  .wrap{width:calc(100% - 22px);padding-left:0;padding-right:0}
@@ -142,7 +142,7 @@ animation:surprisePixelBlink 1.8s steps(2,end) infinite}
 
 /* Smooth motion and scrolling polish */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
+body{-webkit-overflow-scrolling:touch;overflow-y:auto!important;overscroll-behavior-y:auto}
 .heart{transform:translate3d(0,0,0);animation:float 9s linear infinite}
 @keyframes float{to{transform:translate3d(0,-115vh,0) rotate(25deg);opacity:0}}
 .card,.note,button,.cake,.game-target{transition-timing-function:cubic-bezier(.22,.75,.25,1)}
@@ -166,7 +166,7 @@ body{-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain}
  <div style="font-size:38px">🎀 💗 ✨</div>
  <h2>A little surprise for you...</h2>
  <p>I saved something special just for you, my love. ♡</p>
- <button class="surprise-button" id="openBirthdaySurprise" type="button" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';">Open your surprise 💗</button>
+ <button class="surprise-button" id="openBirthdaySurprise" type="button" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','false');">Open your surprise 💗</button>
 </section>
 
 
@@ -268,7 +268,7 @@ wishNotes.forEach((note,index)=>{
   document.getElementById('wishTitle').textContent=item.title;
   document.getElementById('wishMessage').textContent=item.message;
   wishOverlay.classList.add('open');wishOverlay.setAttribute('aria-hidden','false');
-  document.body.style.overflow='hidden';
+  
  };
  note.addEventListener('click',showWish);bindMobileTap(note,showWish);
  note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showWish();}});
