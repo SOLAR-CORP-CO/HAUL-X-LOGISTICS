@@ -667,26 +667,31 @@ const wishMessages=[
 const wishOverlay=document.getElementById('wishOverlay');
 // Keep the wish popup directly under body so transformed sections cannot shift its fixed viewport position.
 document.body.appendChild(wishOverlay);
-const wishNotes=[...document.querySelectorAll('.grid .note')];
+const wishGrid=document.querySelector('.card .grid');
+const wishNotes=wishGrid?[...wishGrid.querySelectorAll('.note')]:[];
+const showWish=(index)=>{
+ const item=wishMessages[index];
+ if(!item)return;
+ document.getElementById('wishIcon').textContent=item.icon;
+ document.getElementById('wishTitle').textContent=item.title;
+ document.getElementById('wishMessage').textContent=item.message;
+ wishOverlay.classList.add('open');
+ wishOverlay.setAttribute('aria-hidden','false');
+};
+// Use the native click event only. Mobile browsers generate it after a tap; binding touchend as well
+// can cause inconsistent/double activation on some Android browsers.
 wishNotes.forEach((note,index)=>{
- note.setAttribute('role','button');note.setAttribute('tabindex','0');
- note.setAttribute('aria-label','Open wish: '+wishMessages[index].title);
- const showWish=()=>{
-  const item=wishMessages[index];
-  document.getElementById('wishIcon').textContent=item.icon;
-  document.getElementById('wishTitle').textContent=item.title;
-  document.getElementById('wishMessage').textContent=item.message;
-  wishOverlay.classList.add('open');wishOverlay.setAttribute('aria-hidden','false');
-  
- };
- note.addEventListener('click',showWish);bindMobileTap(note,showWish);
- note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showWish();}});
+ note.setAttribute('role','button');
+ note.setAttribute('tabindex','0');
+ note.setAttribute('aria-haspopup','dialog');
+ note.setAttribute('aria-label','Open wish: '+(wishMessages[index]?.title||'A little wish for you'));
+ note.addEventListener('click',()=>showWish(index));
+ note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showWish(index);}});
 });
 function closeWish(){wishOverlay.classList.remove('open');wishOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-document.getElementById('closeWish').addEventListener('click',closeWish);bindMobileTap(document.getElementById('closeWish'),closeWish);
+document.getElementById('closeWish').addEventListener('click',closeWish);
 wishOverlay.addEventListener('click',e=>{if(e.target===wishOverlay||e.target.classList.contains('wish-backdrop'))closeWish();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classList.contains('open'))closeWish();});
-
 
 
 
