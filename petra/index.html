@@ -273,12 +273,13 @@ img,canvas,iframe,video{max-width:100%}
 .wax-seal{position:absolute;z-index:4;left:45px;top:29px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffb4c9,#d94c87 72%);color:#fff;font:12px Arial;box-shadow:0 2px 5px #a83c692f}
 .envelope-sparkle{font:12px Arial,sans-serif;letter-spacing:.3px;color:#ad6685}.sealed-letter-button:hover .envelope-art{transform:translateY(-3px) rotate(-2deg);transition:transform .25s}
 /* A gentle, page-by-page entrance for the love letter */
-#letterPopupContent p{opacity:0;transform:translateY(12px);animation:letterLineIn .65s cubic-bezier(.2,.75,.25,1) forwards}
-#letterPopupContent p:nth-child(1){animation-delay:.16s}
-#letterPopupContent p:nth-child(2){animation-delay:.34s}
-#letterPopupContent p:nth-child(3){animation-delay:.52s}
-#letterPopupContent p:nth-child(4){animation-delay:.70s}
-#letterPopupContent p:nth-child(5){animation-delay:.88s}
+#letterPopupContent p{opacity:0;transform:translateY(12px)}
+.surprise-layer[aria-hidden="false"] #letterPopupContent p{animation:letterLineIn .65s cubic-bezier(.2,.75,.25,1) forwards}
+.surprise-layer[aria-hidden="false"] #letterPopupContent p:nth-child(1){animation-delay:.16s}
+.surprise-layer[aria-hidden="false"] #letterPopupContent p:nth-child(2){animation-delay:.34s}
+.surprise-layer[aria-hidden="false"] #letterPopupContent p:nth-child(3){animation-delay:.52s}
+.surprise-layer[aria-hidden="false"] #letterPopupContent p:nth-child(4){animation-delay:.70s}
+.surprise-layer[aria-hidden="false"] #letterPopupContent p:nth-child(5){animation-delay:.88s}
 @keyframes letterLineIn{to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#letterPopupContent p{opacity:1;transform:none;animation:none}}
 
@@ -899,7 +900,7 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
 </div>
 
 <div class="fritzu-companion">
- <div class="fritzu-bubble" id="fritzuBubble" role="status">Mrrp! I'm Fritzu, here to keep you company. 🧡</div>
+ <div class="fritzu-bubble" id="fritzuBubble" role="status" onclick="closeFritzuMessage();" title="Tap to tuck Fritzu's message away">Mrrp! I'm Fritzu, here to keep you company. 🧡</div>
  <button class="fritzu-button" type="button" aria-label="Say hello to Fritzu" aria-expanded="false" onclick="toggleFritzu();" title="Fritzu the orange cat">
   <svg class="fritzu-cat" viewBox="0 0 120 120" role="img" aria-label="An animated fluffy orange tabby cat">
    <g class="cat-tail"><path d="M82 82 C111 82 113 48 97 42 C87 38 82 49 90 54" fill="none" stroke="#d8792f" stroke-width="13" stroke-linecap="round"/><path d="M82 82 C111 82 113 48 97 42" fill="none" stroke="#f6a34e" stroke-width="8" stroke-linecap="round"/></g>
@@ -928,11 +929,36 @@ function updateWorldClocks(){
  if(k)k.textContent=new Intl.DateTimeFormat('en-GB',{...opts,timeZone:'Asia/Kolkata'}).format(new Date());
  if(b)b.textContent=new Intl.DateTimeFormat('en-GB',{...opts,timeZone:'Europe/Bucharest'}).format(new Date());
 }
+const fritzuMessages=[
+ 'Mrrp! I am Fritzu, your tiny orange bodyguard. 🧡',
+ 'Psst... Petra, you are very loved. 🐾',
+ 'I brought you a little purr and a hug. 💗',
+ 'I inspected the whole website. It is officially full of love. 🕵️🐾',
+ 'You look extra pretty today. I checked. I am a professional. 😼',
+ 'Reminder from your local orange cat: drink some water and be kind to yourself. 🧡',
+ 'I would give you my favourite fish. That is a VERY big deal. 🐟',
+ 'Ryu asked me to guard your smile. I take my job seriously. 💗',
+ 'If you feel sleepy, I volunteer to be your tiny pillow. 💤',
+ 'Sending you twelve tiny nose boops. Boop boop boop! 🐾',
+ 'You deserve soft days, warm hugs and all the flowers. 🌷',
+ 'I may be small, but my purrs for you are enormous. 🧡',
+ 'Breaking news: you are still the cutest human I have ever seen. 📣',
+ 'I left a little paw print of love right here. 🐾',
+ 'Can I have a cuddle? I promise to be only a little dramatic. 🥺'
+];
+let fritzuMessageIndex=-1;
 function toggleFritzu(){
  const bubble=document.getElementById('fritzuBubble'),button=document.querySelector('.fritzu-button');
  if(!bubble||!button)return;
- const open=bubble.classList.toggle('show');button.setAttribute('aria-expanded',String(open));
- if(open)bubble.textContent=['Mrrp! I am Fritzu, your tiny orange bodyguard. 🧡','Psst... Petra, you are very loved. 🐾','I brought you a little purr and a hug. 💗','I inspected the whole website. It is officially full of love. 🕵️🐾','You look extra pretty today. I checked. I am a professional. 😼','Reminder from your local orange cat: drink some water and be kind to yourself. 🧡','I would give you my favourite fish. That is a VERY big deal. 🐟','Ryu asked me to guard your smile. I take my job seriously. 💗','If you feel sleepy, I volunteer to be your tiny pillow. 💤','Sending you twelve tiny nose boops. Boop boop boop! 🐾','You deserve soft days, warm hugs and all the flowers. 🌷','I may be small, but my purrs for you are enormous. 🧡','Breaking news: you are still the cutest human I have ever seen. 📣','I left a little paw print of love right here. 🐾','Can I have a cuddle? I promise to be only a little dramatic. 🥺'][Math.floor(Math.random()*15)];
+ bubble.classList.add('show');
+ fritzuMessageIndex=(fritzuMessageIndex+1)%fritzuMessages.length;
+ bubble.textContent=fritzuMessages[fritzuMessageIndex];
+ button.setAttribute('aria-expanded','true');
+}
+function closeFritzuMessage(){
+ const bubble=document.getElementById('fritzuBubble'),button=document.querySelector('.fritzu-button');
+ if(!bubble||!button)return;
+ bubble.classList.remove('show');button.setAttribute('aria-expanded','false');
 }
 updateWorldClocks();setInterval(updateWorldClocks,1000);
 </script>
