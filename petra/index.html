@@ -258,11 +258,12 @@ img,canvas,iframe,video{max-width:100%}
 @media(max-width:420px){.potato-actions button{min-width:calc(50% - 8px);padding:12px 10px}.potato-stats{gap:8px}.potato-stat{padding:10px}}
 
 /* Our little world clock */
-.world-clock-card{margin:0 0 22px;padding:20px 16px;text-align:center;border:1px solid #fff;background:linear-gradient(140deg,#ffffffb8,#ffeaf4a8);border-radius:25px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 14px 34px #c77ba51c,inset 0 2px 0 #fff}
-.clock-heading{font-size:19px;color:#b94478;margin-bottom:14px}.world-clocks{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,30px)}
-.world-clock{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.clock-time{font:700 clamp(25px,6vw,36px) Arial,sans-serif;letter-spacing:1px;color:#c8427d;font-variant-numeric:tabular-nums}
-.world-clock b{font-size:14px}.world-clock small{font:12px Arial,sans-serif;color:#a56883}.clock-heart{font-size:25px;color:#e879a7;animation:clockPulse 1.8s ease-in-out infinite}.clock-caption{font-size:12px;color:#a56883;margin-top:12px}
-@keyframes clockPulse{50%{transform:scale(1.22)}}
+.world-clock-card{max-width:520px;margin:0 auto 18px;padding:13px 15px 12px;text-align:center;border:1px solid #fff;background:linear-gradient(140deg,#ffffffb8,#ffeaf4a8);border-radius:22px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 10px 25px #c77ba51a,inset 0 2px 0 #fff}
+.clock-heading{font-size:16px;color:#b94478;margin-bottom:9px}.world-clocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;gap:5px 10px;max-width:390px;margin:0 auto}
+.clock-city{font:600 12px Arial,sans-serif;color:#a56883;padding:5px 4px 0}.world-clock{min-width:0;padding:4px 3px 5px;border-radius:13px;background:#ffffff72;border:1px solid #ffffffb8}
+.clock-time{font:700 clamp(21px,5vw,27px) Arial,sans-serif;letter-spacing:.3px;color:#c8427d;font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock-caption{font-size:11px;color:#a56883;margin-top:8px}
+@media(max-width:420px){.world-clock-card{padding:12px 9px 10px}.clock-time{font-size:21px}.clock-heading{font-size:15px}}
 .sealed-letter-button{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px auto 0;padding:16px 25px 14px;min-width:210px}
 .envelope-art{position:relative;display:block;width:112px;height:76px;border:1px solid #f2b8d0;border-radius:9px;background:linear-gradient(145deg,#fff9fc,#f7cddd);box-shadow:0 9px 18px #b64e7b25,inset 0 2px 0 #fff;overflow:hidden}
 .envelope-art:before,.envelope-art:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:2}
@@ -271,14 +272,22 @@ img,canvas,iframe,video{max-width:100%}
 .envelope-paper{position:absolute;z-index:1;left:24px;top:8px;width:64px;height:52px;border-radius:5px;background:#fffdfd;color:#dc6b99;font-size:23px;padding-top:7px;box-shadow:0 1px 5px #b64e7b18}
 .wax-seal{position:absolute;z-index:4;left:45px;top:29px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffb4c9,#d94c87 72%);color:#fff;font:12px Arial;box-shadow:0 2px 5px #a83c692f}
 .envelope-sparkle{font:12px Arial,sans-serif;letter-spacing:.3px;color:#ad6685}.sealed-letter-button:hover .envelope-art{transform:translateY(-3px) rotate(-2deg);transition:transform .25s}
-@media(max-width:420px){.world-clock-card{padding:17px 10px}.world-clock b{font-size:12px}.clock-time{letter-spacing:0}}
+@media(max-width:420px){.world-clock-card{padding:12px 9px 10px}.clock-time{font-size:21px}}
 /* Fritzu, the tiny orange companion */
 .fritzu-companion{position:fixed;right:12px;bottom:14px;z-index:850;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
 .fritzu-bubble{display:none;max-width:190px;padding:9px 12px;border:1px solid #fff;border-radius:16px 16px 4px 16px;background:#fffaf0ed;color:#9a603d;font:13px/1.4 Arial,sans-serif;box-shadow:0 7px 20px #7d4c3024;pointer-events:auto}
 .fritzu-bubble.show{display:block;animation:overlayIn .2s ease both}
-.fritzu-button{pointer-events:auto;width:62px;height:62px;padding:3px;border-radius:50%;border:1px solid #fff3d9;background:radial-gradient(circle at 35% 25%,#fff5d8,#ffd39b 65%,#f4a75f);box-shadow:0 7px 20px #9b623b35,inset 0 2px 3px #fff;display:grid;place-items:center;font-size:37px;line-height:1}
-.fritzu-button:before{display:none}.fritzu-button:hover{transform:translateY(-3px) rotate(-7deg)}
-@media(max-width:600px){.fritzu-companion{right:8px;bottom:8px}.fritzu-button{width:52px;height:52px;font-size:31px}}
+.fritzu-button{pointer-events:auto;width:112px;height:112px;padding:3px;border:0;border-radius:0;background:transparent;box-shadow:none;display:grid;place-items:center;filter:drop-shadow(0 8px 9px #9b623b35);overflow:visible}
+.fritzu-button:before{display:none}.fritzu-button:hover{transform:translateY(-3px) scale(1.04)}
+.fritzu-cat{display:block;width:100%;height:100%;overflow:visible}
+.fritzu-cat .cat-body{transform-origin:50% 80%;animation:fritzuBob 2.4s ease-in-out infinite}
+.fritzu-cat .cat-tail{transform-origin:80% 75%;animation:fritzuTail 1.5s ease-in-out infinite}
+.fritzu-cat .cat-eyes{animation:fritzuBlink 4.2s infinite}
+@keyframes fritzuBob{0%,100%{transform:translateY(1px)}50%{transform:translateY(-5px)}}
+@keyframes fritzuTail{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(10deg)}}
+@keyframes fritzuBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+@media(max-width:600px){.fritzu-companion{right:5px;bottom:5px}.fritzu-button{width:88px;height:88px}}
+@media(prefers-reduced-motion:reduce){.fritzu-cat .cat-body,.fritzu-cat .cat-tail,.fritzu-cat .cat-eyes{animation:none}}
 @media(prefers-reduced-motion:reduce){.clock-heart{animation:none}.sealed-letter-button:hover .envelope-art{transition:none}}
 
 </style>
@@ -288,11 +297,11 @@ img,canvas,iframe,video{max-width:100%}
 <section class="world-clock-card" aria-label="Two places, one little world">
  <div class="clock-heading">Two places, one little world ♡</div>
  <div class="world-clocks">
-  <div class="world-clock"><span class="clock-time" id="kolkataTime">--:--:--</span><b>Kolkata 🇮🇳</b><small>Ryu</small></div>
-  <div class="clock-heart">♡</div>
-  <div class="world-clock"><span class="clock-time" id="bucharestTime">--:--:--</span><b>Bucharest 🇷🇴</b><small>Petra</small></div>
+  <div class="clock-city">Kolkata 🇮🇳 · Ryu</div><div class="clock-city">Bucharest 🇷🇴 · Petra</div>
+  <div class="world-clock"><span class="clock-time" id="kolkataTime">--:--:--</span></div>
+  <div class="world-clock"><span class="clock-time" id="bucharestTime">--:--:--</span></div>
  </div>
- <div class="clock-caption">Different time zones, same little world.</div>
+ <div class="clock-caption">Different time zones, same little world ♡</div>
 </section>
 <section class="card surprise-card" id="birthdaySurprise">
  <div style="font-size:38px">🎀 💗 ✨</div>
@@ -881,7 +890,26 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
 
 <div class="fritzu-companion">
  <div class="fritzu-bubble" id="fritzuBubble" role="status">Mrrp! I'm Fritzu, here to keep you company. 🧡</div>
- <button class="fritzu-button" type="button" aria-label="Say hello to Fritzu" aria-expanded="false" onclick="toggleFritzu();" title="Fritzu the orange cat">🐈</button>
+ <button class="fritzu-button" type="button" aria-label="Say hello to Fritzu" aria-expanded="false" onclick="toggleFritzu();" title="Fritzu the orange cat">
+  <svg class="fritzu-cat" viewBox="0 0 120 120" role="img" aria-label="An animated fluffy orange tabby cat">
+   <g class="cat-tail"><path d="M82 82 C111 82 113 48 97 42 C87 38 82 49 90 54" fill="none" stroke="#d8792f" stroke-width="13" stroke-linecap="round"/><path d="M82 82 C111 82 113 48 97 42" fill="none" stroke="#f6a34e" stroke-width="8" stroke-linecap="round"/></g>
+   <g class="cat-body">
+    <ellipse cx="59" cy="83" rx="39" ry="29" fill="#ed913d" stroke="#a95c2d" stroke-width="2"/>
+    <path d="M29 47 L25 13 Q24 7 31 12 L49 28 Q61 24 72 28 L91 12 Q98 8 96 17 L91 49" fill="#ef963f" stroke="#a95c2d" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M32 29 L31 18 L44 31 M82 30 L91 18 L88 34" fill="#ffcfbf"/>
+    <ellipse cx="60" cy="57" rx="39" ry="34" fill="#f5a34e" stroke="#a95c2d" stroke-width="2.5"/>
+    <path d="M43 28 Q49 38 51 43 M62 25 Q64 36 61 42 M78 29 Q74 37 72 43" fill="none" stroke="#c96d31" stroke-width="5" stroke-linecap="round"/>
+    <g class="cat-eyes" fill="#4b3027"><ellipse cx="46" cy="56" rx="4.5" ry="6"/><ellipse cx="74" cy="56" rx="4.5" ry="6"/></g>
+    <ellipse cx="60" cy="67" rx="5" ry="3.5" fill="#d96e78"/>
+    <path d="M60 70 Q55 77 50 72 M60 70 Q65 77 70 72" fill="none" stroke="#704237" stroke-width="2" stroke-linecap="round"/>
+    <ellipse cx="44" cy="68" rx="7" ry="4" fill="#ffb0a6" opacity=".6"/><ellipse cx="76" cy="68" rx="7" ry="4" fill="#ffb0a6" opacity=".6"/>
+    <ellipse cx="44" cy="101" rx="15" ry="8" fill="#fff0d9" stroke="#d8792f" stroke-width="2"/><ellipse cx="76" cy="101" rx="15" ry="8" fill="#fff0d9" stroke="#d8792f" stroke-width="2"/>
+    <path d="M27 81 Q37 87 44 82 M78 82 Q87 88 95 80" fill="none" stroke="#c96d31" stroke-width="4" stroke-linecap="round"/>
+    <path d="M43 70 L25 67 M43 75 L24 77 M77 70 L95 67 M77 75 L96 77" stroke="#9d603e" stroke-width="1.5" stroke-linecap="round"/>
+   </g>
+   <path d="M92 18 l3 -7 3 7 7 3 -7 3 -3 7 -3 -7 -7 -3z" fill="#ffdb73"/>
+  </svg>
+ </button>
 </div>
 <script>
 function updateWorldClocks(){
