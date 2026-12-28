@@ -358,6 +358,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <script>
 function bindMobileTap(el,handler){if(!el)return;el.addEventListener('touchend',e=>{e.preventDefault();handler(e);},{passive:false});}
 function openBirthdaySurprise(){
+ stopOtherMusic();
  const layer=document.getElementById('birthdaySurpriseLayer');
  layer.setAttribute('aria-hidden','false');
  document.body.style.overflow='hidden';
@@ -394,6 +395,7 @@ document.addEventListener('keydown',e=>{
 
 
 function openFlowersPopup(){
+ stopOtherMusic();
  const layer=document.getElementById('flowersLayer');
  layer.setAttribute('aria-hidden','false');
  document.body.style.overflow='hidden';
