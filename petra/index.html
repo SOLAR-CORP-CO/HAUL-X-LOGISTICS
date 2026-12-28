@@ -288,7 +288,6 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <section class="card game-card">
  <div style="font-size:38px">💗 🍓 💗</div>
  <h2>One tiny game for you!</h2>
- <p class="game-intro">Catch 10 little hearts before the timer runs out. Every heart is one tiny hug from me. ♡</p>
  <div class="game-stats">
   <div class="game-stat">HEARTS<strong id="gameScore">0 / 10</strong></div>
   <div class="game-stat">TIME<strong id="gameTime">10s</strong></div>
@@ -303,7 +302,6 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 
 <section class="card chicken-card" id="chickenGame">
  <div style="font-size:38px">🐔 🥚 🚀</div><h2>Penguin Invaders! 🐧</h2>
- <p class="game-intro">A tiny space mission! The penguins are invading. Dodge their eggs, shoot back, and protect your spaceship. ♡</p>
  <div class="game-stats"><div class="game-stat">SCORE<strong id="chickenScore">0</strong></div><div class="game-stat">LIVES<strong id="chickenLives">❤️❤️❤️</strong></div><div class="game-stat">WAVE<strong id="chickenWave">1</strong></div></div>
  <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><button class="chicken-overlay-close" id="closeChickenOverlay" type="button" aria-label="Close">×</button><strong id="chickenOverlayTitle">Chicken invasion! 🐔</strong><span id="chickenOverlayText">Move your spaceship, shoot the chickens, and don't get hit by their eggs!</span></div></div>
  <div class="chicken-controls"><button type="button" id="chickenLeft">◀</button><button type="button" id="chickenFire">FIRE ✦</button><button type="button" id="chickenRight">▶</button></div>
@@ -315,7 +313,6 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <section class="card bloxx-card" id="cityBloxxGame">
  <div style="font-size:38px">🏗️ 🏙️ 🌆</div>
  <h2>City Bloxx! 🏢</h2>
- <p class="game-intro">Build the tallest little city! Tap when the moving floor lines up with the tower. Keep your building standing, my little architect. ♡</p>
  <div class="game-stats">
   <div class="game-stat">FLOORS<strong id="bloxxScore">0 / 12</strong></div>
   <div class="game-stat">BEST<strong id="bloxxBest">0</strong></div>
@@ -619,7 +616,7 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
  }
  function updateScore(){scoreEl.textContent=score+' / '+goal;bestEl.textContent=best}
  function newGame(){
-  cancelAnimationFrame(raf);floors=[{x:200,w:160,color:'#9db8dc'}];moving={x:20,w:160,color:palette(0),speed:2.1};score=0;dir=1;offset=0;running=true;dropAnim=[];overlay.classList.add('hidden');status.textContent='Tap the screen to drop each floor! ♡';updateScore();loop();
+  cancelAnimationFrame(raf);floors=[{x:200,w:160,color:'#9db8dc'}];moving={x:20,w:160,color:palette(0),speed:2.1};score=0;dir=1;offset=0;running=true;dropAnim=[];overlay.classList.add('hidden');status.textContent='';updateScore();loop();
  }
  function loop(){
   if(!running)return;
