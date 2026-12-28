@@ -291,6 +291,7 @@ I hope seventeen brings you happiness, new adventures, peaceful days, and all th
 Thank you for being you. You are my favourite person and my mommie. I hope you never forget how special you are to me.
 
 I love you. Today, tomorrow, and in all the little ordinary moments in between. ♡</p></section>
+<section class="card center" id="letterCard"><h2>A letter for you ♡</h2><button type="button" onclick="openLetterPopup();">Open my letter 💌</button></section>
 <section class="card"><h2 class="center">Little things I wish for you</h2><div class="grid">
 <div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>A painless and healthy year.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p></section>
@@ -393,6 +394,23 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <footer class="footer">... By Ryu, Te iubesc foarte foarte cel mai mult ...</footer></main>
 <script>
 function bindMobileTap(el,handler){if(!el)return;el.addEventListener('touchend',e=>{e.preventDefault();handler(e);},{passive:false});}
+function openLetterPopup(){
+ const layer=document.getElementById('letterLayer');
+ layer.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+}
+function closeLetterPopup(){
+ const layer=document.getElementById('letterLayer');
+ layer.setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  const layer=document.getElementById('letterLayer');
+  if(layer&&layer.getAttribute('aria-hidden')==='false')closeLetterPopup();
+ }
+});
+
 function openBirthdaySurprise(){
  stopOtherMusic();
  const layer=document.getElementById('birthdaySurpriseLayer');
@@ -802,6 +820,16 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
   <h3 id="flowersTitle">A bouquet, just for you ♡</h3>
   <img class="flowers-art" src="https://m.charlotte.ru/get_photo.php?h=600&amp;path=ic%2Fuploads%2Fflowers_images_1675265186.jpg&amp;w=600" alt="A realistic bouquet of white roses and delicate blue forget-me-nots wrapped in pale blue paper" loading="eager" decoding="async">
   <p>I cannot physically give you flowers but this is the closest of what i can give to you as of right now</p>
+ </div>
+</div>
+
+<div class="surprise-layer" id="letterLayer" aria-hidden="true">
+ <div class="surprise-shade" onclick="closeLetterPopup();"></div>
+ <div class="surprise-panel" role="dialog" aria-modal="true" aria-labelledby="letterPopupTitle">
+  <button class="surprise-close" type="button" aria-label="Close" onclick="closeLetterPopup();">×</button>
+  <div class="surprise-ribbon">A LETTER FROM ME</div>
+  <h3 id="letterPopupTitle">For my favourite girl ♡</h3>
+  <p id="letterPopupContent" class="letter">Your letter will be here soon. 💗</p>
  </div>
 </div>
 
