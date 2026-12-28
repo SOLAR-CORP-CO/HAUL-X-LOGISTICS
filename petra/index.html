@@ -825,7 +825,7 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
  const scoreEl=document.getElementById('bloxxScore'),bestEl=document.getElementById('bloxxBest'),status=document.getElementById('bloxxStatus');
  const overlay=document.getElementById('bloxxOverlay'),title=document.getElementById('bloxxOverlayTitle'),message=document.getElementById('bloxxOverlayText');
  const startBtn=document.getElementById('bloxxStart'),restartBtn=document.getElementById('bloxxRestart');
- let floors=[],moving=null,score=0,best=0,running=false,raf=0,dir=1,offset=0,dropAnim=[],lastFrame=0,pageVisible=!document.hidden,gameInView=!'IntersectionObserver'in window;
+ let floors=[],moving=null,score=0,best=0,running=false,raf=0,dir=1,offset=0,dropAnim=[],lastFrame=0,pageVisible=!document.hidden,gameInView=!('IntersectionObserver'in window);
   const bloxxObserver='IntersectionObserver'in window?new IntersectionObserver(entries=>{gameInView=entries[0].isIntersecting;if(gameInView&&pageVisible&&running&&!raf){lastFrame=0;raf=requestAnimationFrame(loop);}else if(!gameInView&&raf){cancelAnimationFrame(raf);raf=0;}},{rootMargin:'100px'}):null;
   if(bloxxObserver)bloxxObserver.observe(canvas);
   document.addEventListener('visibilitychange',()=>{pageVisible=!document.hidden;if(pageVisible&&gameInView&&running&&!raf){lastFrame=0;raf=requestAnimationFrame(loop);}else if(!pageVisible&&raf){cancelAnimationFrame(raf);raf=0;}});
