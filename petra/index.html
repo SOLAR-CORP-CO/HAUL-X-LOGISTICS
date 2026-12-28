@@ -296,7 +296,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  <div class="game-arena" id="gameArena" aria-label="Heart catching game area">
   <div style="position:absolute;inset:0;display:grid;place-items:center;color:#c47b9c;pointer-events:none" id="gameHint">Tap start to play! ✨</div>
  </div>
- <p class="game-status" id="gameStatus" aria-live="polite">Ready, my little sardine? 🐧</p>
+ <p class="game-status" id="gameStatus" aria-live="polite"></p>
  <button class="game-start" id="startGame">Start game ♡</button>
 </section>
 
@@ -307,7 +307,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  <div class="game-stats"><div class="game-stat">SCORE<strong id="chickenScore">0</strong></div><div class="game-stat">LIVES<strong id="chickenLives">❤️❤️❤️</strong></div><div class="game-stat">WAVE<strong id="chickenWave">1</strong></div></div>
  <div class="chicken-screen-wrap"><canvas id="chickenCanvas" width="640" height="420" aria-label="Chicken space shooter game"></canvas><div class="chicken-overlay" id="chickenOverlay"><button class="chicken-overlay-close" id="closeChickenOverlay" type="button" aria-label="Close">×</button><strong id="chickenOverlayTitle">Chicken invasion! 🐔</strong><span id="chickenOverlayText">Move your spaceship, shoot the chickens, and don't get hit by their eggs!</span></div></div>
  <div class="chicken-controls"><button type="button" id="chickenLeft">◀</button><button type="button" id="chickenFire">FIRE ✦</button><button type="button" id="chickenRight">▶</button></div>
- <p class="game-status" id="chickenStatus" aria-live="polite">Use ← → or A / D to move, and SPACE to shoot. On a phone, use the buttons! 💗</p><button class="game-start" id="chickenStart">Start invasion ♡</button>
+ <p class="game-status" id="chickenStatus" aria-live="polite"></p><button class="game-start" id="chickenStart">Start invasion ♡</button>
 </section>
 
 
@@ -324,18 +324,18 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
   <canvas id="bloxxCanvas" width="560" height="420" aria-label="City Bloxx building stacking game. Tap to drop each moving floor."></canvas>
   <div class="bloxx-overlay" id="bloxxOverlay">
    <strong id="bloxxOverlayTitle">Your little city awaits! 🏙️</strong>
-   <span id="bloxxOverlayText">Tap the screen when the moving floor is above the building to stack it.</span>
+   <span id="bloxxOverlayText"></span>
    <button type="button" id="bloxxStart">Build my city ♡</button>
   </div>
  </div>
- <p class="game-status" id="bloxxStatus" aria-live="polite">12 floors to build your tiny skyline. You can do it! 💗</p>
+ <p class="game-status" id="bloxxStatus" aria-live="polite"></p>
  <button class="game-start" type="button" id="bloxxRestart">Start building ♡</button>
 </section>
 
 <section class="card memory-box" id="petraMemoryBox">
  <div style="font-size:38px">💌 ✏️ 🎨</div>
  <h2>Leave a little piece of you here</h2>
- <p class="memory-intro">Write me a message, draw something silly, or leave a tiny memory. This little space is yours. ♡</p>
+ <p class="memory-intro"></p>
  <label for="memoryWriting" style="display:block;text-align:left;margin:12px 2px 8px;color:#a84675;font-weight:600">Write something...</label>
  <textarea class="memory-writing" id="memoryWriting" placeholder="A note, a thought, a secret, anything you want me to read..."></textarea>
  <label style="display:block;text-align:left;margin:16px 2px 8px;color:#a84675;font-weight:600">Or draw something below 🎀</label>
@@ -347,7 +347,7 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  </div>
  <p class="memory-status" id="memoryStatus" aria-live="polite">Your note and drawing stay saved in this browser on this device. ♡</p>
 </section>
-<footer class="footer">... By Ryu Te iubesc foarte foarte cel mai mult ...</footer></main>
+<footer class="footer">... By Ryu, Te iubesc foarte foarte cel mai mult ...</footer></main>
 <script>
 function bindMobileTap(el,handler){if(!el)return;el.addEventListener('touchend',e=>{e.preventDefault();handler(e);},{passive:false});}
 function openBirthdaySurprise(){
