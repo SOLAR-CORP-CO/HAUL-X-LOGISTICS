@@ -538,6 +538,248 @@ document.getElementById('birthdayPause').addEventListener('click',()=>{
  render();
  window.setInterval(()=>{pet.hunger=clamp(pet.hunger-1);pet.energy=clamp(pet.energy-0.5);if(pet.hunger<25||pet.energy<15)pet.happy=clamp(pet.happy-1);render();},45000);
 })();
+
+
+// Restored the original wish cards, mini-games, and memory-pad interactions.
+const makeWish=()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';startBirthdaySong();};document.getElementById('wish').addEventListener('click',makeWish);bindMobileTap(document.getElementById('wish'),makeWish);
+document.getElementById('cake').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');});
+for(let i=0;i<16;i++){let h=document.createElement('div');h.className='heart';h.textContent=['♡','♥','✿','🍓'][i%4];h.style.left=(Math.random()*100)+'%';h.style.animationDelay=(Math.random()*9)+'s';h.style.fontSize=(15+Math.random()*22)+'px';document.body.appendChild(h);}
+
+const wishMessages=[
+ {icon:'♡',title:'More reasons to laugh',message:'I hope life keeps giving you those silly, unexpected moments that make you laugh until your cheeks hurt. And when days feel heavy, I hope someone always finds a way to bring that smile back.'},
+ {icon:'✿',title:'Soft mornings and peaceful nights',message:'I wish your mornings begin without worry and your nights end with a calm heart. You deserve rest that feels comforting and days that never ask you to be strong every second.'},
+ {icon:'🐧',title:'All the cute little things',message:'I hope you get all the tiny things that make your eyes light up, from adorable surprises to little moments that feel like sunshine. Never feel silly for loving the things that make you happy.'},
+ {icon:'🍓',title:'Sweet surprises',message:'May lovely little surprises find you when you least expect them. Not just gifts, but kind words, beautiful coincidences, warm hugs, and reminders that the world can be gentle too.'},
+ {icon:'🌷',title:'Confidence in yourself',message:'I wish you could see yourself with the same kindness I see you with. Keep growing at your own pace, trust your abilities, and never feel that you need to become someone else to be enough.'},
+ {icon:'✨',title:'Dreams becoming real',message:'I hope the things you quietly dream about slowly find their way into your life. May you have the courage to try, the patience to keep going, and plenty of little victories along the way.'},
+ {icon:'♡',title:'A painless and healthy year',message:'More than anything, I wish you a year where your body feels good, your mind feels peaceful, and you have the energy to enjoy the things you love. Please take gentle care of yourself, my love.'},
+ {icon:'🎀',title:'Beautiful memories',message:'I hope seventeen becomes a chapter filled with stories you will remember with a smile. New places, lovely people, tiny adventures, and ordinary days that turn out to be special.'}
+];
+const wishOverlay=document.getElementById('wishOverlay');
+// Keep the wish popup directly under body so transformed sections cannot shift its fixed viewport position.
+document.body.appendChild(wishOverlay);
+const wishNotes=[...document.querySelectorAll('.grid .note')];
+wishNotes.forEach((note,index)=>{
+ note.setAttribute('role','button');note.setAttribute('tabindex','0');
+ note.setAttribute('aria-label','Open wish: '+wishMessages[index].title);
+ const showWish=()=>{
+  const item=wishMessages[index];
+  document.getElementById('wishIcon').textContent=item.icon;
+  document.getElementById('wishTitle').textContent=item.title;
+  document.getElementById('wishMessage').textContent=item.message;
+  wishOverlay.classList.add('open');wishOverlay.setAttribute('aria-hidden','false');
+  
+ };
+ note.addEventListener('click',showWish);bindMobileTap(note,showWish);
+ note.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showWish();}});
+});
+function closeWish(){wishOverlay.classList.remove('open');wishOverlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.getElementById('closeWish').addEventListener('click',closeWish);bindMobileTap(document.getElementById('closeWish'),closeWish);
+wishOverlay.addEventListener('click',e=>{if(e.target===wishOverlay||e.target.classList.contains('wish-backdrop'))closeWish();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&wishOverlay.classList.contains('open'))closeWish();});
+
+
+
+
+
+
+
+/* HEART CATCHER MINI-GAME */
+(()=>{
+ const arena=document.getElementById('gameArena');
+ const scoreEl=document.getElementById('gameScore');
+ const timeEl=document.getElementById('gameTime');
+ const statusEl=document.getElementById('gameStatus');
+ const hint=document.getElementById('gameHint');
+ const startBtn=document.getElementById('startGame');
+ let score=0,time=10,timer=null,playing=false;
+ const emojis=['💗','💖','💕','💘','💝'];
+ function moveHeart(el){
+  const maxX=Math.max(0,arena.clientWidth-58),maxY=Math.max(0,arena.clientHeight-58);
+  el.style.left=Math.round(Math.random()*maxX)+'px';
+  el.style.top=Math.round(Math.random()*maxY)+'px';
+ }
+ function finish(won){
+  playing=false;clearInterval(timer);timer=null;
+  arena.querySelectorAll('.game-target').forEach(el=>el.remove());
+  hint.textContent=won?'You did it! 💗':'Time is up! 💗';
+  hint.style.display='grid';
+  statusEl.textContent=won?'You caught all 10 hearts! Sending you 10,000 virtual hugs. Te iubesc! ♡':'So close! Every heart was still a little hug from me. Try once more?';
+  startBtn.textContent='Play again ♡';
+ }
+ function spawn(){
+  const old=arena.querySelector('.game-target');if(old)old.remove();
+  const heart=document.createElement('button');
+  heart.type='button';heart.className='game-target';heart.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+  heart.setAttribute('aria-label','Catch this heart');
+  moveHeart(heart);
+  heart.addEventListener('click',()=>{
+   if(!playing)return;
+   score++;scoreEl.textContent=score+' / 10';
+   if(score>=10){finish(true);return;}
+   moveHeart(heart);
+   heart.animate([{transform:'scale(1)'},{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:180});
+   statusEl.textContent=['A little hug for you! ♡','Another one! You are quick! ✨','Keep going, pretty girl! 🍓'][score%3];
+  });
+  arena.appendChild(heart);
+ }
+ const beginHeartGame=()=>{
+  clearInterval(timer);score=0;time=10;playing=true;
+  scoreEl.textContent='0 / 10';timeEl.textContent='10s';
+  statusEl.textContent='Catch those hearts, my love! 💗';
+  hint.style.display='none';startBtn.textContent='Playing...';
+  spawn();
+  timer=setInterval(()=>{
+   time--;timeEl.textContent=time+'s';
+   if(time<=0){finish(score>=10);}
+  },1000);
+ };startBtn.addEventListener('click',beginHeartGame);bindMobileTap(startBtn,beginHeartGame);
+})();
+
+
+/* ORIGINAL CHICKEN SPACE SHOOTER */
+(()=>{const canvas=document.getElementById('chickenCanvas'),ctx=canvas.getContext('2d'),W=640,H=420;
+const $=id=>document.getElementById(id),scoreEl=$('chickenScore'),livesEl=$('chickenLives'),waveEl=$('chickenWave'),overlay=$('chickenOverlay'),title=$('chickenOverlayTitle'),message=$('chickenOverlayText'),status=$('chickenStatus'),start=$('chickenStart');
+const player={x:W/2,y:H-55,speed:6,invuln:0},keys={},stars=Array.from({length:65},()=>({x:Math.random()*W,y:Math.random()*H,s:.7+Math.random()*1.8,phase:Math.random()*Math.PI*2}));
+let bullets=[],eggs=[],chickens=[],score=0,lives=5,wave=1,running=false,last=0,lastShot=0,fireHeld=false,raf=0;
+function formation(){chickens=[];for(let r=0;r<3;r++)for(let c=0;c<7;c++)chickens.push({x:75+c*82,y:55+r*58,alive:true,phase:Math.random()*6});}
+function draw(now=performance.now()){ctx.clearRect(0,0,W,H);/* transparent canvas so the uploaded illustration shows behind the game */ctx.fillStyle='#fff';stars.forEach(st=>{ctx.globalAlpha=.625+Math.sin(now/700+st.phase)*.275;ctx.fillRect(st.x,st.y,st.s,st.s);st.y+=st.s*.35;if(st.y>H){st.y=0;st.x=Math.random()*W;}});ctx.globalAlpha=1;ctx.textAlign='center';ctx.font='32px system-ui';chickens.forEach(ch=>{if(ch.alive)ctx.fillText('🐧',ch.x,ch.y+10);});ctx.font='22px system-ui';bullets.forEach(b=>ctx.fillText('💝',b.x,b.y));eggs.forEach(e=>ctx.fillText('🥚',e.x,e.y));ctx.font='38px system-ui';ctx.fillText(player.invuln>0&&Math.floor(Date.now()/100)%2?'':'😛',player.x,player.y+12);}
+function finish(){running=false;cancelAnimationFrame(raf);overlay.classList.remove('hidden');title.textContent='The penguins got you! 🐧';message.textContent='Your spaceship needs a tiny repair. Try again and defeat those penguins!';start.textContent='Play again ♡';status.textContent='Mission over! You can try again whenever you like. 💗';}
+function reset(){score=0;lives=5;wave=1;player.x=W/2;player.invuln=0;bullets=[];eggs=[];lastShot=0;formation();scoreEl.textContent='0';livesEl.textContent='❤️❤️❤️❤️❤️';waveEl.textContent='1';overlay.classList.add('hidden');start.textContent='Playing...';status.textContent='Save the galaxy, my little sardine!';running=true;last=performance.now();raf=requestAnimationFrame(loop);}
+function loop(now){if(!running)return;const dt=Math.min(32,now-last);last=now;const step=dt/16.67;if(keys.ArrowLeft||keys.a||keys.A)player.x-=player.speed*step;if(keys.ArrowRight||keys.d||keys.D)player.x+=player.speed*step;player.x=Math.max(25,Math.min(W-25,player.x));if((keys[' ']||fireHeld)&&now-lastShot>180){bullets.push({x:player.x,y:player.y-20});lastShot=now;}
+chickens.forEach(ch=>{if(ch.alive){ch.x+=Math.sin(now/850+ch.phase)*.8*step;if(Math.random()<.00045*step)eggs.push({x:ch.x,y:ch.y+12});}});bullets.forEach(b=>b.y-=8*step);eggs.forEach(e=>e.y+=2.25*step);bullets=bullets.filter(b=>b.y>-10);eggs=eggs.filter(e=>e.y<H+20);
+bullets.forEach(b=>chickens.forEach(ch=>{if(ch.alive&&Math.abs(b.x-ch.x)<25&&Math.abs(b.y-ch.y)<25){ch.alive=false;b.y=-30;score+=10;scoreEl.textContent=score;}}));if(player.invuln>0)player.invuln-=dt;eggs.forEach(e=>{if(player.invuln<=0&&Math.abs(e.x-player.x)<27&&Math.abs(e.y-player.y)<28){e.y=H+50;lives--;livesEl.textContent='❤️'.repeat(lives)+'🖤'.repeat(5-lives);player.invuln=1800;}});if(lives<=0){draw();finish();return;}if(chickens.every(ch=>!ch.alive)){wave++;waveEl.textContent=wave;formation();eggs=[];status.textContent='Another wave?! You are doing brilliantly! ✨';}draw(now);raf=requestAnimationFrame(loop);}
+start.addEventListener('click',reset);bindMobileTap(start,reset);window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();keys[e.key]=true;});window.addEventListener('keyup',e=>keys[e.key]=false);
+function hold(id,key){
+ const b=$(id);let active=false;
+ const press=e=>{if(e){e.preventDefault();if(e.stopPropagation)e.stopPropagation();}active=true;if(key==='fire')fireHeld=true;else keys[key]=true;};
+ const release=e=>{if(e&&e.preventDefault)e.preventDefault();active=false;if(key==='fire')fireHeld=false;else keys[key]=false;};
+ // Pointer events for modern browsers, touch events for Android WebViews, mouse for desktop.
+ if(window.PointerEvent){b.addEventListener('pointerdown',press);['pointerup','pointercancel','lostpointercapture','pointerleave'].forEach(ev=>b.addEventListener(ev,release));}
+ b.addEventListener('touchstart',press,{passive:false});['touchend','touchcancel'].forEach(ev=>b.addEventListener(ev,release,{passive:false}));
+ b.addEventListener('mousedown',press);['mouseup','mouseleave'].forEach(ev=>b.addEventListener(ev,release));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+}
+const closeChickenIntro=()=>document.getElementById('chickenOverlay').classList.add('hidden');document.getElementById('closeChickenOverlay').addEventListener('click',closeChickenIntro);bindMobileTap(document.getElementById('closeChickenOverlay'),closeChickenIntro);
+hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenFire','fire');draw();})();
+
+/* Personal note and drawing pad. Saves in this browser on this device. */
+(()=>{
+ const canvas=document.getElementById('memoryCanvas');
+ const writing=document.getElementById('memoryWriting');
+ const status=document.getElementById('memoryStatus');
+ if(!canvas||!writing||!status)return;
+ const ctx=canvas.getContext('2d');
+ const KEY='petraBirthdayMemory_v1';
+ let drawing=false,lastPoint=null,undoStack=[];
+ ctx.fillStyle='#fffdfd';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.lineCap='round';ctx.lineJoin='round';ctx.lineWidth=5;ctx.strokeStyle='#c94f86';
+ function point(e){
+  const r=canvas.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height};
+ }
+ function snapshot(){try{undoStack.push(canvas.toDataURL('image/jpeg',.72));if(undoStack.length>12)undoStack.shift();}catch(e){}}
+ function start(e){e.preventDefault();snapshot();drawing=true;lastPoint=point(e);try{canvas.setPointerCapture(e.pointerId);}catch(err){}ctx.beginPath();ctx.arc(lastPoint.x,lastPoint.y,2.5,0,Math.PI*2);ctx.fillStyle=ctx.strokeStyle;ctx.fill();}
+ function move(e){if(!drawing)return;e.preventDefault();const p=point(e);ctx.beginPath();ctx.moveTo(lastPoint.x,lastPoint.y);ctx.lineTo(p.x,p.y);ctx.stroke();lastPoint=p;}
+ function stop(e){if(!drawing)return;drawing=false;lastPoint=null;}
+ canvas.addEventListener('pointerdown',start);
+ canvas.addEventListener('pointermove',move);
+ ['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,stop));
+ document.getElementById('memoryUndo').addEventListener('click',()=>{
+  const previous=undoStack.pop();if(!previous)return;
+  const img=new Image();img.onload=()=>{ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);};img.src=previous;
+ });
+ document.getElementById('memoryClear').addEventListener('click',()=>{snapshot();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fffdfd';ctx.fillRect(0,0,canvas.width,canvas.height);status.textContent='Drawing cleared. Save when you are ready. ♡';});
+ document.getElementById('memorySave').addEventListener('click',()=>{
+  try{
+   const payload={text:writing.value,drawing:canvas.toDataURL('image/jpeg',.78),savedAt:new Date().toISOString()};
+   localStorage.setItem(KEY,JSON.stringify(payload));
+   status.textContent='Saved on this device in this browser. You can come back to it here. 💗';
+  }catch(err){status.textContent='Your browser could not save this yet. Try a shorter drawing or free up browser storage.';}
+ });
+ try{
+  const saved=localStorage.getItem(KEY);
+  if(saved){const data=JSON.parse(saved);writing.value=data.text||'';if(data.drawing){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,canvas.width,canvas.height);img.src=data.drawing;}status.textContent='Your last saved note and drawing are back. ♡';}
+ }catch(err){status.textContent='Write or draw your message, then tap Save. ♡';}
+})();
+
+/* CITY BLOXX: tap-to-stack tower game */
+(()=>{
+ const canvas=document.getElementById('bloxxCanvas');if(!canvas)return;
+ const ctx=canvas.getContext('2d'),W=canvas.width,H=canvas.height;
+ const scoreEl=document.getElementById('bloxxScore'),bestEl=document.getElementById('bloxxBest'),status=document.getElementById('bloxxStatus');
+ const overlay=document.getElementById('bloxxOverlay'),title=document.getElementById('bloxxOverlayTitle'),message=document.getElementById('bloxxOverlayText');
+ const startBtn=document.getElementById('bloxxStart'),restartBtn=document.getElementById('bloxxRestart');
+ let floors=[],moving=null,score=0,best=0,running=false,raf=0,dir=1,offset=0,dropAnim=[];
+ const floorH=25,goal=12;
+ try{best=Number(localStorage.getItem('petraBloxxBest')||0)}catch(e){}
+ bestEl.textContent=best;
+ function palette(n){return ['#f4a7bd','#8fb8df','#f5c77e','#a9c8b0','#b5a5df','#e9a6d4'][n%6]}
+ function draw(){
+  ctx.clearRect(0,0,W,H);
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#a9d8fa');sky.addColorStop(.68,'#f5e8f1');sky.addColorStop(1,'#f7dce8');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  // soft clouds and distant skyline
+  ctx.fillStyle='#fff9';[[65,75,34],[230,48,25],[445,88,38]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r*.45,0,Math.PI*2);ctx.arc(x+r*.4,y-7,r*.55,0,Math.PI*2);ctx.arc(x+r*.85,y,r*.4,0,Math.PI*2);ctx.fill()});
+  for(let i=0;i<9;i++){let x=i*72-8,h=35+(i*29%75);ctx.fillStyle='#8baacb35';ctx.fillRect(x,H-h,48,h)}
+  // street
+  ctx.fillStyle='#8798ad';ctx.fillRect(0,H-24,W,24);ctx.fillStyle='#fff9';for(let x=12;x<W;x+=58)ctx.fillRect(x,H-13,27,3);
+  const baseY=H-24;
+  const topY=baseY-floors.length*floorH+offset;
+  // stack
+  floors.forEach((f,i)=>{
+   const y=baseY-(i+1)*floorH+offset;
+   ctx.fillStyle=f.color;ctx.fillRect(f.x,y,f.w,floorH-1);
+   ctx.fillStyle='#ffffff99';ctx.fillRect(f.x+3,y+3,Math.max(0,f.w-6),3);
+   ctx.fillStyle='#fff9';for(let x=f.x+9;x<f.x+f.w-7;x+=18){ctx.fillRect(x,y+8,9,11)}
+   ctx.fillStyle='#647b9b55';ctx.fillRect(f.x,y+floorH-4,f.w,3);
+  });
+  // crane and moving floor
+  if(moving){
+   const y=baseY-(floors.length+1)*floorH+offset;
+   ctx.strokeStyle='#e09b55';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(moving.x+moving.w/2,8);ctx.lineTo(moving.x+moving.w/2,y-6);ctx.stroke();
+   ctx.fillStyle='#e9a85f';ctx.fillRect(moving.x-9,y-7,moving.w+18,6);
+   ctx.fillStyle=moving.color;ctx.fillRect(moving.x,y,moving.w,floorH-1);
+   ctx.fillStyle='#fff9';ctx.fillRect(moving.x+3,y+3,Math.max(0,moving.w-6),3);
+   ctx.fillStyle='#fff9';for(let x=moving.x+9;x<moving.x+moving.w-7;x+=18)ctx.fillRect(x,y+8,9,11);
+  }
+  dropAnim=dropAnim.filter(p=>p.life>0);dropAnim.forEach(p=>{ctx.globalAlpha=p.life/18;ctx.fillStyle='#e49bb9';ctx.fillRect(p.x,p.y,5,5);ctx.globalAlpha=1;p.y+=2;p.life--});
+  // rooftop flag on victory
+  if(score>=goal){ctx.fillStyle='#fff';ctx.fillRect(280,baseY-floors.length*floorH+offset-30,3,30);ctx.fillStyle='#ed79a9';ctx.beginPath();ctx.moveTo(283,baseY-floors.length*floorH+offset-30);ctx.lineTo(307,baseY-floors.length*floorH+offset-22);ctx.lineTo(283,baseY-floors.length*floorH+offset-14);ctx.fill()}
+ }
+ function updateScore(){scoreEl.textContent=score+' / '+goal;bestEl.textContent=best}
+ function newGame(){
+  cancelAnimationFrame(raf);floors=[{x:200,w:160,color:'#9db8dc'}];moving={x:20,w:160,color:palette(0),speed:2.1};score=0;dir=1;offset=0;running=true;dropAnim=[];overlay.classList.add('hidden');status.textContent='';updateScore();loop();
+ }
+ function loop(){
+  if(!running)return;
+  if(moving){moving.x+=moving.speed*dir;if(moving.x+moving.w>=W){moving.x=W-moving.w;dir=-1}else if(moving.x<=0){moving.x=0;dir=1}}
+  const targetOffset=Math.max(0,(floors.length*floorH)-260);offset+=(targetOffset-offset)*.08;
+  draw();raf=requestAnimationFrame(loop);
+ }
+ function finish(won){
+  running=false;cancelAnimationFrame(raf);moving=null;draw();overlay.classList.remove('hidden');
+  title.textContent=won?'You built a whole city! 🏙️':'Your tower had a little wobble! 💗';
+  message.textContent=won?'12 floors! Petra’s tiny skyline is complete. You are an amazing architect!':'You stacked '+score+' floor'+(score===1?'':'s')+'. Try again and build even taller!';
+  status.textContent=won?'City complete! Sending you a tiny virtual high-five. ♡':'Game over. One more try? ♡';
+ }
+ function drop(){
+  if(!running||!moving)return;
+  const prev=floors[floors.length-1],left=Math.max(prev.x,moving.x),right=Math.min(prev.x+prev.w,moving.x+moving.w),overlap=right-left;
+  if(overlap<13){finish(false);return}
+  if(moving.x<prev.x)dropAnim.push({x:moving.x,y:H-24-(floors.length+1)*floorH+offset,life:18});
+  floors.push({x:left,w:overlap,color:moving.color});
+  score++;if(score>best){best=score;try{localStorage.setItem('petraBloxxBest',String(best))}catch(e){}}
+  updateScore();
+  if(score>=goal){draw();finish(true);return}
+  moving={x:dir>0?0:W-overlap,w:overlap,color:palette(score),speed:Math.min(5.2,2.1+score*.22)};
+  dir=dir>0?1:-1;
+  status.textContent=['Nice placement! Keep going! ✨','Your little city is growing! 🏙️','Perfect timing! 💗'][score%3];
+ }
+ canvas.addEventListener('pointerdown',e=>{e.preventDefault();drop()});
+ startBtn.addEventListener('click',newGame);restartBtn.addEventListener('click',newGame);
+ document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowDown')&&document.getElementById('cityBloxxGame').getBoundingClientRect().top<innerHeight&&document.getElementById('cityBloxxGame').getBoundingClientRect().bottom>0){e.preventDefault();drop()}});
+ draw();
+})();
+
 </script>
 </body>
 </html>
