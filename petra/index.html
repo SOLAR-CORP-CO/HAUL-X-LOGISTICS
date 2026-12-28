@@ -256,10 +256,44 @@ img,canvas,iframe,video{max-width:100%}
 .potato-meter{height:9px;border-radius:99px;background:#f1d5e1;overflow:hidden}.potato-meter span{display:block;height:100%;width:70%;border-radius:99px;background:linear-gradient(90deg,#f6a6c5,#d94c87);transition:width .3s}
 .potato-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto}.potato-actions button{min-width:118px}.potato-message{min-height:28px;color:#a84675;font-size:15px;margin:12px 0 0}
 @media(max-width:420px){.potato-actions button{min-width:calc(50% - 8px);padding:12px 10px}.potato-stats{gap:8px}.potato-stat{padding:10px}}
+
+/* Our little world clock */
+.world-clock-card{margin:0 0 22px;padding:20px 16px;text-align:center;border:1px solid #fff;background:linear-gradient(140deg,#ffffffb8,#ffeaf4a8);border-radius:25px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 14px 34px #c77ba51c,inset 0 2px 0 #fff}
+.clock-heading{font-size:19px;color:#b94478;margin-bottom:14px}.world-clocks{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,30px)}
+.world-clock{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.clock-time{font:700 clamp(25px,6vw,36px) Arial,sans-serif;letter-spacing:1px;color:#c8427d;font-variant-numeric:tabular-nums}
+.world-clock b{font-size:14px}.world-clock small{font:12px Arial,sans-serif;color:#a56883}.clock-heart{font-size:25px;color:#e879a7;animation:clockPulse 1.8s ease-in-out infinite}.clock-caption{font-size:12px;color:#a56883;margin-top:12px}
+@keyframes clockPulse{50%{transform:scale(1.22)}}
+.sealed-letter-button{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px auto 0;padding:16px 25px 14px;min-width:210px}
+.envelope-art{position:relative;display:block;width:112px;height:76px;border:1px solid #f2b8d0;border-radius:9px;background:linear-gradient(145deg,#fff9fc,#f7cddd);box-shadow:0 9px 18px #b64e7b25,inset 0 2px 0 #fff;overflow:hidden}
+.envelope-art:before,.envelope-art:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid;z-index:2}
+.envelope-art:before{left:0;border-width:0 56px 43px 0;border-color:transparent transparent #f3bfd3 transparent}.envelope-art:after{right:0;border-width:43px 56px 0 0;border-color:#f9dce8 transparent transparent transparent}
+.envelope-flap{position:absolute;z-index:3;left:0;top:0;width:0;height:0;border-left:56px solid transparent;border-right:56px solid transparent;border-top:42px solid #f8d6e4;transform-origin:top;filter:drop-shadow(0 2px 1px #c77b9a22)}
+.envelope-paper{position:absolute;z-index:1;left:24px;top:8px;width:64px;height:52px;border-radius:5px;background:#fffdfd;color:#dc6b99;font-size:23px;padding-top:7px;box-shadow:0 1px 5px #b64e7b18}
+.wax-seal{position:absolute;z-index:4;left:45px;top:29px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffb4c9,#d94c87 72%);color:#fff;font:12px Arial;box-shadow:0 2px 5px #a83c692f}
+.envelope-sparkle{font:12px Arial,sans-serif;letter-spacing:.3px;color:#ad6685}.sealed-letter-button:hover .envelope-art{transform:translateY(-3px) rotate(-2deg);transition:transform .25s}
+@media(max-width:420px){.world-clock-card{padding:17px 10px}.world-clock b{font-size:12px}.clock-time{letter-spacing:0}}
+/* Fritzu, the tiny orange companion */
+.fritzu-companion{position:fixed;right:12px;bottom:14px;z-index:850;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none}
+.fritzu-bubble{display:none;max-width:190px;padding:9px 12px;border:1px solid #fff;border-radius:16px 16px 4px 16px;background:#fffaf0ed;color:#9a603d;font:13px/1.4 Arial,sans-serif;box-shadow:0 7px 20px #7d4c3024;pointer-events:auto}
+.fritzu-bubble.show{display:block;animation:overlayIn .2s ease both}
+.fritzu-button{pointer-events:auto;width:62px;height:62px;padding:3px;border-radius:50%;border:1px solid #fff3d9;background:radial-gradient(circle at 35% 25%,#fff5d8,#ffd39b 65%,#f4a75f);box-shadow:0 7px 20px #9b623b35,inset 0 2px 3px #fff;display:grid;place-items:center;font-size:37px;line-height:1}
+.fritzu-button:before{display:none}.fritzu-button:hover{transform:translateY(-3px) rotate(-7deg)}
+@media(max-width:600px){.fritzu-companion{right:8px;bottom:8px}.fritzu-button{width:52px;height:52px;font-size:31px}}
+@media(prefers-reduced-motion:reduce){.clock-heart{animation:none}.sealed-letter-button:hover .envelope-art{transition:none}}
+
 </style>
 </head>
 <body><main class="wrap">
 <header class="hero"><h1>Happy 17th<br>Birthday, Petra! ♡</h1><p>To my favourite girl,<br>my sweetest person, and my safest place.</p><span class="pill">29 December 2026 ✿</span></header>
+<section class="world-clock-card" aria-label="Two places, one little world">
+ <div class="clock-heading">Two places, one little world ♡</div>
+ <div class="world-clocks">
+  <div class="world-clock"><span class="clock-time" id="kolkataTime">--:--:--</span><b>Kolkata 🇮🇳</b><small>Ryu</small></div>
+  <div class="clock-heart">♡</div>
+  <div class="world-clock"><span class="clock-time" id="bucharestTime">--:--:--</span><b>Bucharest 🇷🇴</b><small>Petra</small></div>
+ </div>
+ <div class="clock-caption">Different time zones, same little world.</div>
+</section>
 <section class="card surprise-card" id="birthdaySurprise">
  <div style="font-size:38px">🎀 💗 ✨</div>
  <h2>A little surprise for you...</h2>
@@ -291,7 +325,13 @@ I hope seventeen brings you happiness, new adventures, peaceful days, and all th
 Thank you for being you. You are my favourite person and my mommie. I hope you never forget how special you are to me.
 
 I love you. Today, tomorrow, and in all the little ordinary moments in between. ♡</p></section>
-<section class="card center" id="letterCard"><h2>A letter for you ♡</h2><button type="button" onclick="openLetterPopup();">Open my letter 💌</button></section>
+<section class="card center" id="letterCard">
+ <h2>A letter for you ♡</h2>
+ <button class="sealed-letter-button" type="button" onclick="openLetterPopup();" aria-label="Open your sealed letter">
+  <span class="envelope-art" aria-hidden="true"><span class="envelope-flap"></span><span class="envelope-paper">♡</span><span class="wax-seal">♥</span></span>
+  <span>Open my letter</span><span class="envelope-sparkle">a little something from me ✧</span>
+ </button>
+</section>
 <section class="card"><h2 class="center">Little things I wish for you</h2><div class="grid">
 <div class="note"><b>♡</b>More reasons to laugh until your cheeks hurt.</div><div class="note"><b>✿</b>Soft mornings and peaceful nights.</div><div class="note"><b>🐧</b>All the cute little things your heart wants.</div><div class="note"><b>🍓</b>Sweet surprises when you least expect them.</div><div class="note"><b>🌷</b>Confidence in every version of yourself.</div><div class="note"><b>✨</b>Dreams that slowly become real.</div><div class="note"><b>♡</b>A painless and healthy year.</div><div class="note"><b>🎀</b>A year filled with beautiful memories.</div></div></section>
 <section class="card center"><div style="font-size:42px">💌</div><h2>One last thing...</h2><p class="letter">No matter how many kilometres are between us, I'm always sending you a little love from my side of the world. I hope your seventeenth birthday feels as lovely as you are.</p></section>
@@ -839,5 +879,24 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
  </div>
 </div>
 
+<div class="fritzu-companion">
+ <div class="fritzu-bubble" id="fritzuBubble" role="status">Mrrp! I'm Fritzu, here to keep you company. 🧡</div>
+ <button class="fritzu-button" type="button" aria-label="Say hello to Fritzu" aria-expanded="false" onclick="toggleFritzu();" title="Fritzu the orange cat">🐈</button>
+</div>
+<script>
+function updateWorldClocks(){
+ const opts={hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false};
+ const k=document.getElementById('kolkataTime'),b=document.getElementById('bucharestTime');
+ if(k)k.textContent=new Intl.DateTimeFormat('en-GB',{...opts,timeZone:'Asia/Kolkata'}).format(new Date());
+ if(b)b.textContent=new Intl.DateTimeFormat('en-GB',{...opts,timeZone:'Europe/Bucharest'}).format(new Date());
+}
+function toggleFritzu(){
+ const bubble=document.getElementById('fritzuBubble'),button=document.querySelector('.fritzu-button');
+ if(!bubble||!button)return;
+ const open=bubble.classList.toggle('show');button.setAttribute('aria-expanded',String(open));
+ if(open)bubble.textContent=['Mrrp! I am Fritzu, your tiny orange bodyguard. 🧡','Psst... Petra, you are very loved. 🐾','I brought you a little purr and a hug. 💗'][Math.floor(Math.random()*3)];
+}
+updateWorldClocks();setInterval(updateWorldClocks,1000);
+</script>
 </body>
 </html>
