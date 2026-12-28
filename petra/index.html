@@ -228,7 +228,7 @@ img,canvas,iframe,video{max-width:100%}
  <div style="font-size:38px">🎀 💗 ✨</div>
  <h2>A little surprise for you...</h2>
  <p>I saved something special just for you, my love. ♡</p>
- <button class="surprise-button" id="openBirthdaySurprise" type="button" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','false');">Open your surprise 💗</button>
+ <button class="surprise-button" id="openBirthdaySurprise" type="button" onclick="openBirthdaySurprise();">Open your surprise 💗</button>
 </section>
 
 
@@ -304,6 +304,39 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
 <footer class="footer">... By Ryu Te iubesc foarte foarte cel mai mult ...</footer></main>
 <script>
 function bindMobileTap(el,handler){if(!el)return;el.addEventListener('touchend',e=>{e.preventDefault();handler(e);},{passive:false});}
+function openBirthdaySurprise(){
+ const layer=document.getElementById('birthdaySurpriseLayer');
+ layer.setAttribute('aria-hidden','false');
+ document.body.style.overflow='hidden';
+ // Create the player only after her tap so mobile browsers allow audible playback.
+ const old=document.getElementById('surpriseSongPlayer');
+ if(old)old.remove();
+ const frame=document.createElement('iframe');
+ frame.id='surpriseSongPlayer';
+ frame.width='200';frame.height='200';
+ frame.title='Birthday surprise music';
+ frame.tabIndex=-1;
+ frame.setAttribute('aria-hidden','true');
+ frame.style.cssText='position:fixed;left:-10000px;top:0;width:200px;height:200px;opacity:0;pointer-events:none;border:0;';
+ frame.allow='autoplay; encrypted-media';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ frame.src='https://www.youtube-nocookie.com/embed/m49s_pNTZhc?autoplay=1&playsinline=1&controls=0&rel=0';
+ document.body.appendChild(frame);
+}
+function closeBirthdaySurprise(){
+ const layer=document.getElementById('birthdaySurpriseLayer');
+ layer.setAttribute('aria-hidden','true');
+ document.body.style.overflow='';
+ const player=document.getElementById('surpriseSongPlayer');
+ if(player)player.remove();
+}
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+  const layer=document.getElementById('birthdaySurpriseLayer');
+  if(layer&&layer.getAttribute('aria-hidden')==='false')closeBirthdaySurprise();
+ }
+});
+
 function startBirthdaySong(){const player=document.getElementById('musicPlayer');if(player.querySelector('iframe'))return;const frame=document.createElement('iframe');frame.width='200';frame.height='200';frame.style.position='fixed';frame.style.left='-1000px';frame.style.top='0';frame.style.opacity='0';frame.style.pointerEvents='none';frame.style.border='0';frame.allow='autoplay; encrypted-media; picture-in-picture';frame.allowFullscreen=true;frame.title='Headache by Asal';frame.src='https://www.youtube-nocookie.com/embed/F3oV5PqFWHc?autoplay=1&playsinline=1&loop=1&playlist=F3oV5PqFWHc';player.appendChild(frame);}
 const makeWish=()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');document.getElementById('wish').textContent='Wish sent with love ♡';startBirthdaySong();};document.getElementById('wish').addEventListener('click',makeWish);bindMobileTap(document.getElementById('wish'),makeWish);
 document.getElementById('cake').addEventListener('click',()=>{document.getElementById('cake').textContent='🍰';document.getElementById('after').classList.remove('hidden');});
@@ -467,11 +500,11 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
 })();
 </script>
 <div class="surprise-layer" id="birthdaySurpriseLayer" aria-hidden="true">
- <div class="surprise-shade" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','true');document.body.style.overflow='';"></div>
+ <div class="surprise-shade" onclick="closeBirthdaySurprise();"></div>
  <div class="surprise-panel" role="dialog" aria-modal="true" aria-labelledby="birthdaySurpriseTitle">
   <div class="surprise-confetti" aria-hidden="true"><span>💗</span><span>✨</span><span>🌸</span><span>💕</span><span>🎀</span></div>
   <div class="surprise-ribbon">A LITTLE GIFT FOR YOU</div>
-  <button class="surprise-close" type="button" aria-label="Close" onclick="document.getElementById('birthdaySurpriseLayer').setAttribute('aria-hidden','true');document.body.style.overflow='';">×</button>
+  <button class="surprise-close" type="button" aria-label="Close" onclick="closeBirthdaySurprise();">×</button>
   <h3 id="birthdaySurpriseTitle">My favourite girl ♡</h3>
   <img src="IMG_20261219_232727~2.jpg" alt="Petra" decoding="async">
   <p>My beautiful girl. I hope you never forget how loved you are. Te iubesc foarte foarte cel mai mult. 💗</p>
