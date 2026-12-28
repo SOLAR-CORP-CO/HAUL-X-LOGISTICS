@@ -177,6 +177,23 @@ body{-webkit-overflow-scrolling:touch;overflow-y:auto!important;overscroll-behav
  .wish-overlay.open,.wish-dialog{animation:none}
 }
 
+/* Anchor every modal to the live device viewport, not the page's scroll position. */
+.wish-overlay,.surprise-layer{
+ position:fixed!important;
+ inset:0!important;
+ width:100%!important;
+ height:100vh!important;
+ height:100dvh!important;
+ min-height:100dvh;
+ align-items:center!important;
+ justify-content:center!important;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+.wish-overlay{padding:16px!important}
+.wish-dialog{max-height:calc(100vh - 32px)!important;max-height:calc(100dvh - 32px)!important;margin:auto!important}
+.surprise-panel{max-height:calc(100vh - 32px)!important;max-height:calc(100dvh - 32px)!important;margin:auto!important}
+
 /* Keep the page inside the phone screen without trapping vertical scrolling */
 html{
  width:100%;
@@ -303,6 +320,8 @@ const wishMessages=[
  {icon:'🎀',title:'Beautiful memories',message:'I hope seventeen becomes a chapter filled with stories you will remember with a smile. New places, lovely people, tiny adventures, and ordinary days that turn out to be special.'}
 ];
 const wishOverlay=document.getElementById('wishOverlay');
+// Keep the wish popup directly under body so transformed sections cannot shift its fixed viewport position.
+document.body.appendChild(wishOverlay);
 const wishNotes=[...document.querySelectorAll('.grid .note')];
 wishNotes.forEach((note,index)=>{
  note.setAttribute('role','button');note.setAttribute('tabindex','0');
