@@ -323,6 +323,14 @@ img,canvas,iframe,video{max-width:100%}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* Gentle progressive reveal: each main section appears as Petra scrolls to it */
+@keyframes sectionRevealIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:blur(0)}}
+@media(prefers-reduced-motion:no-preference){
+ html.scroll-reveal-ready main.wrap>section.scroll-reveal:not(.is-visible){opacity:0;visibility:hidden}
+ main.wrap>section.scroll-reveal.is-visible{visibility:visible;animation:sectionRevealIn .65s ease-out both}
+}
+@media(prefers-reduced-motion:reduce){main.wrap>section.scroll-reveal{opacity:1!important;visibility:visible!important;animation:none!important}}
 </style>
 </head>
 <body><main class="wrap">
@@ -983,6 +991,24 @@ function closeFritzuMessage(){
  bubble.classList.remove('show');button.setAttribute('aria-expanded','false');
 }
 updateWorldClocks();setInterval(updateWorldClocks,1000);
+</script>
+
+<script>
+// Reveal each page section only as it enters the phone screen. If this fails, all content stays visible.
+(function(){
+ try{
+  const sections=Array.from(document.querySelectorAll('main.wrap > section'));
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  sections.forEach(section=>section.classList.add('scroll-reveal'));
+  document.documentElement.classList.add('scroll-reveal-ready');
+  const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+   });
+  },{root:null,rootMargin:'0px 0px -8% 0px',threshold:0.06});
+  sections.forEach(section=>observer.observe(section));
+ }catch(error){document.documentElement.classList.remove('scroll-reveal-ready');}
+})();
 </script>
 </body>
 </html>
