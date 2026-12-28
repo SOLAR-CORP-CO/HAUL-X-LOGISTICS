@@ -467,9 +467,10 @@ const mixTracks=[
  {id:'AcSTFJX9hW8',name:'Track 6'},
  {id:'MKEpPhefcxU',name:'Track 7'}
 ];
-function stopOtherMusic(){
+function stopOtherMusic(keepMix=false){
  ['surpriseSongPlayer','flowersSongPlayer'].forEach(id=>{const el=document.getElementById(id);if(el)el.remove();});
  const birthday=document.querySelector('#musicPlayer iframe');if(birthday)birthday.remove();
+ if(!keepMix&&mixPlayer){try{mixPlayer.stopVideo();}catch(e){}mixPlaying=false;const mixButton=document.getElementById('mixPlay');if(mixButton)mixButton.textContent='Play ▶';}
  birthdayPaused=false;const pause=document.getElementById('birthdayPause');
  if(pause){pause.classList.add('hidden');pause.textContent='Pause birthday song ⏸';}
 }
@@ -497,7 +498,7 @@ function playMixTrack(index){
 function toggleMix(){
  if(!mixPlayer){playMixTrack(mixIndex);return;}
  if(mixPlaying){mixPlayer.pauseVideo();mixPlaying=false;document.getElementById('mixPlay').textContent='Play ▶';}
- else{stopOtherMusic();mixPlayer.playVideo();mixPlaying=true;document.getElementById('mixPlay').textContent='Pause ⏸';}
+ else{stopOtherMusic(true);mixPlayer.playVideo();mixPlaying=true;document.getElementById('mixPlay').textContent='Pause ⏸';}
 }
 document.getElementById('mixPlay').addEventListener('click',toggleMix);
 document.getElementById('mixNext').addEventListener('click',()=>playMixTrack(mixIndex+1));
@@ -781,5 +782,28 @@ hold('chickenLeft','ArrowLeft');hold('chickenRight','ArrowRight');hold('chickenF
 })();
 
 </script>
+<div class="surprise-layer" id="birthdaySurpriseLayer" aria-hidden="true">
+ <div class="surprise-shade" onclick="closeBirthdaySurprise();"></div>
+ <div class="surprise-panel" role="dialog" aria-modal="true" aria-labelledby="birthdaySurpriseTitle">
+  <div class="surprise-confetti" aria-hidden="true"><span>💗</span><span>✨</span><span>🌸</span><span>💕</span><span>🎀</span></div>
+  <div class="surprise-ribbon">A LITTLE GIFT FOR YOU</div>
+  <button class="surprise-close" type="button" aria-label="Close" onclick="closeBirthdaySurprise();">×</button>
+  <h3 id="birthdaySurpriseTitle">My favourite girl ♡</h3>
+  <img src="IMG_20261219_232727~2.jpg" alt="Petra" decoding="async">
+  <p>My beautiful girl. I hope you never forget how loved you are. Te iubesc foarte foarte cel mai mult. 💗</p>
+ </div>
+</div>
+
+<div class="surprise-layer flowers-layer" id="flowersLayer" aria-hidden="true">
+ <div class="surprise-shade" onclick="closeFlowersPopup();"></div>
+ <div class="surprise-panel flowers-panel" role="dialog" aria-modal="true" aria-labelledby="flowersTitle">
+  <button class="surprise-close" type="button" aria-label="Close" onclick="closeFlowersPopup();">×</button>
+  <div class="surprise-ribbon" style="color:#5477b2;border-color:#fff">A LITTLE BOUQUET FOR YOU</div>
+  <h3 id="flowersTitle">A bouquet, just for you ♡</h3>
+  <img class="flowers-art" src="https://m.charlotte.ru/get_photo.php?h=600&amp;path=ic%2Fuploads%2Fflowers_images_1675265186.jpg&amp;w=600" alt="A realistic bouquet of white roses and delicate blue forget-me-nots wrapped in pale blue paper" loading="eager" decoding="async">
+  <p>I cannot physically give you flowers but this is the closest of what i can give to you as of right now</p>
+ </div>
+</div>
+
 </body>
 </html>
