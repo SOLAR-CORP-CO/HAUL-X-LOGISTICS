@@ -243,6 +243,19 @@ img,canvas,iframe,video{max-width:100%}
 .bloxx-overlay.hidden{display:none}
 .bloxx-card .game-stats{margin-bottom:10px}
 
+
+/* Our little potato virtual pet */
+.potato-card{text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 18%,#fff 0,transparent 52%),linear-gradient(145deg,#fff8e9cc,#ffe5efcc)}
+.potato-stage{max-width:520px;margin:18px auto;padding:22px 12px 16px;border:1px solid #fff;border-radius:26px;background:linear-gradient(160deg,#ffffffa8,#f9dce9a8);box-shadow:inset 0 2px 14px #fff9,0 12px 30px #c77ba51c}
+.potato-character{font-size:clamp(88px,22vw,132px);line-height:1.35;display:inline-block;filter:drop-shadow(0 12px 8px #9c6b4b22);animation:potatoBob 2.8s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes potatoBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.potato-face{font-size:23px;min-height:30px;margin-top:-12px;position:relative}
+.potato-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:440px;margin:18px auto}
+.potato-stat{text-align:left;padding:12px 14px;border-radius:16px;background:#ffffffa8;border:1px solid #fff}
+.potato-stat label{display:block;font:600 12px Arial,sans-serif;color:#9c5877;margin-bottom:8px}
+.potato-meter{height:9px;border-radius:99px;background:#f1d5e1;overflow:hidden}.potato-meter span{display:block;height:100%;width:70%;border-radius:99px;background:linear-gradient(90deg,#f6a6c5,#d94c87);transition:width .3s}
+.potato-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px auto}.potato-actions button{min-width:118px}.potato-message{min-height:28px;color:#a84675;font-size:15px;margin:12px 0 0}
+@media(max-width:420px){.potato-actions button{min-width:calc(50% - 8px);padding:12px 10px}.potato-stats{gap:8px}.potato-stat{padding:10px}}
 </style>
 </head>
 <body><main class="wrap">
@@ -337,6 +350,29 @@ I love you. Today, tomorrow, and in all the little ordinary moments in between. 
  </div>
  <p class="game-status" id="bloxxStatus" aria-live="polite"></p>
  <button class="game-start" type="button" id="bloxxRestart">Start building ♡</button>
+</section>
+
+<section class="card potato-card" id="littlePotatoGame">
+ <div style="font-size:36px">🥔 💗 🌱</div>
+ <h2>Our little potato</h2>
+ <p class="letter">A tiny potato for you to look after. Feed it, cuddle it and play with it. It gets very happy when you're around. ♡</p>
+ <div class="potato-stage">
+  <div class="potato-character" id="potatoCharacter" aria-label="Your little potato">🥔</div>
+  <div class="potato-face" id="potatoFace">˶ᵔ ᵕ ᵔ˶</div>
+  <div class="potato-stats">
+   <div class="potato-stat"><label>🍓 HUNGER <span id="potatoHungerText">75%</span></label><div class="potato-meter"><span id="potatoHunger"></span></div></div>
+   <div class="potato-stat"><label>💗 HAPPINESS <span id="potatoHappyText">80%</span></label><div class="potato-meter"><span id="potatoHappy"></span></div></div>
+   <div class="potato-stat"><label>⚡ ENERGY <span id="potatoEnergyText">85%</span></label><div class="potato-meter"><span id="potatoEnergy"></span></div></div>
+   <div class="potato-stat"><label>✨ LOVE <span id="potatoLoveText">0</span></label><div class="potato-meter"><span id="potatoLove"></span></div></div>
+  </div>
+  <div class="potato-actions">
+   <button type="button" id="potatoFeed">🍓 Feed potato</button>
+   <button type="button" id="potatoCuddle">🫂 Cuddle</button>
+   <button type="button" id="potatoPlay">🧸 Play together</button>
+   <button type="button" id="potatoNap">🌙 Nap time</button>
+  </div>
+  <p class="potato-message" id="potatoMessage" aria-live="polite">Your potato is waiting for its mommie ♡</p>
+ </div>
 </section>
 
 <section class="card memory-box" id="petraMemoryBox">
@@ -479,4 +515,29 @@ document.getElementById('birthdayPause').addEventListener('click',()=>{
  birthdayPaused=!birthdayPaused;frame.contentWindow.postMessage(JSON.stringify({event:'command',func:birthdayPaused?'pauseVideo':'playVideo',args:[]}),'*');
  document.getElementById('birthdayPause').textContent=birthdayPaused?'Resume birthday song ▶':'Pause birthday song ⏸';
 });
->
+
+// Our little potato: a tiny, self-contained virtual pet.
+(()=>{
+ const $=id=>document.getElementById(id);
+ const defaults={hunger:75,happy:80,energy:85,love:0};
+ let pet={...defaults};
+ try{const saved=JSON.parse(localStorage.getItem('petraLittlePotato_v1')||'null');if(saved)pet={...pet,...saved};}catch(e){}
+ const clamp=n=>Math.max(0,Math.min(100,n));
+ function render(){
+  [['hunger','potatoHunger','potatoHungerText'],['happy','potatoHappy','potatoHappyText'],['energy','potatoEnergy','potatoEnergyText'],['love','potatoLove','potatoLoveText']].forEach(([key,bar,label])=>{const value=clamp(pet[key]);$(bar).style.width=value+'%';$(label).textContent=key==='love'?Math.floor(value):Math.floor(value)+'%';});
+  const mood=pet.hunger<25?'hungry':pet.energy<20?'sleepy':pet.happy<25?'a little sad':'happy';
+  $('potatoFace').textContent=mood==='hungry'?'｡•́︿•̀｡':mood==='sleepy'?'ᴗ₃ᴗ':mood==='a little sad'?'૮₍ ˃̣̣̥⌓˂̣̣̥ ₎ა':'˶ᵔ ᵕ ᵔ˶';
+  $('potatoCharacter').style.filter=mood==='a little sad'?'grayscale(.15) drop-shadow(0 12px 8px #9c6b4b22)':'drop-shadow(0 12px 8px #9c6b4b22)';
+  try{localStorage.setItem('petraLittlePotato_v1',JSON.stringify(pet));}catch(e){}
+ }
+ function act(message,changes){Object.keys(changes).forEach(k=>pet[k]=clamp(pet[k]+changes[k]));$('potatoMessage').textContent=message;render();}
+ $('potatoFeed').addEventListener('click',()=>act('Nom nom! Your potato says thank you, mommie 🍓',{hunger:24,happy:5,energy:3,love:2}));
+ $('potatoCuddle').addEventListener('click',()=>act('Your potato feels so safe in your hugs 🥹💗',{happy:17,energy:2,love:5}));
+ $('potatoPlay').addEventListener('click',()=>{if(pet.energy<12){$('potatoMessage').textContent='Your potato is too sleepy to play. Let it nap first 🌙';return;}act('Best playdate ever! Your potato is giggling 🧸',{happy:22,energy:-16,hunger:-8,love:4});});
+ $('potatoNap').addEventListener('click',()=>act('Shhh... your little potato is having a cosy nap 🌙',{energy:30,happy:4,hunger:-3,love:1}));
+ render();
+ window.setInterval(()=>{pet.hunger=clamp(pet.hunger-1);pet.energy=clamp(pet.energy-0.5);if(pet.hunger<25||pet.energy<15)pet.happy=clamp(pet.happy-1);render();},45000);
+})();
+</script>
+</body>
+</html>
